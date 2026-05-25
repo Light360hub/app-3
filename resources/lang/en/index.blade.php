@@ -95,23 +95,24 @@
  <section class="categ-section pt-5 pb-5 position-relative">       
 <div class="container">
 <h2 class="ehead-wttle">{{ __('common.collection_title') }}</h2>
-<div class="categ-info">
-<div class="row justify-content-center mb-4">
+<div class="categ-info position-relative">
+<div class="games-grid">
 @php
                         $category_lists = Helper::productCategoryList('all')->sortBy('id')->take(10);
                     @endphp
                     @foreach($category_lists as $category)
-<div class="col-lg-3 col-sm-3 col-12">
-  <div class="categ-descrptn">
-   <a href="<?=url('product-cat'.'/'.$category->slug)?>" class="categ-wlnk"> 
-    <div class="categ-img position-relative overflow-hidden"> 
-        <img src="{{ env('WEBSITE_URL') . $category->photo }}" class="img-fluid" alt="{{ __('common.game_category_alt') }}"> 
+  <div class="game-card categ-descrptn">
+   <a href="<?=url('product-cat'.'/'.$category->slug)?>" class="game-card-link"> 
+    <div class="game-card-image-wrapper categ-img"> 
+        <img src="{{ env('WEBSITE_URL') . $category->photo }}" class="game-card-img" alt="{{ __('common.game_category_alt') }}"> 
+        <div class="game-card-overlay"></div>
+        <span class="game-card-status-tag">SYSTEM ONLINE</span>
      </div>   
-    <div class="tab-qtext">   
-     <p> {{ $category->title }} </p>   
+    <div class="game-card-details tab-qtext">   
+     <h3 class="game-card-title">{{ $category->title }}</h3>   
+     <span class="game-card-action-btn">LAUNCH CONSOLE ➔</span>
     </div>
   </a>    
- </div>
  </div>
 @endforeach
 </div>
@@ -820,7 +821,179 @@
     let value = $(this).val();         
     $('#points').val(calpoints(value));
 });
+
+    // ==========================================
+    // CYBER NINJA JUMPING ANIMATIONS
+    // ==========================================
+    const ninja = document.getElementById('cyber-ninja');
+    const cards = document.querySelectorAll('.categ-descrptn');
+    
+    if (cards.length > 0 && ninja) {
+        let currentCardIndex = Math.floor(Math.random() * cards.length);
+        let autoJumpTimer = null;
+        let landingTimeout = null;
+        
+        function positionNinjaOnCard(card) {
+            const container = document.querySelector('.categ-info');
+            const containerRect = container.getBoundingClientRect();
+            const cardRect = card.getBoundingClientRect();
             
+            const left = cardRect.left - containerRect.left + (cardRect.width / 2) - 25; 
+            const top = cardRect.top - containerRect.top - 46; 
+            
+            return { left, top };
+        }
+        
+        // Initial placement
+        const initialCard = cards[currentCardIndex];
+        const pos = positionNinjaOnCard(initialCard);
+        ninja.style.left = pos.left + 'px';
+        ninja.style.top = pos.top + 'px';
+        
+        setTimeout(() => {
+            ninja.classList.add('active');
+            ninja.classList.add('landed');
+        }, 150);
+        
+        function jumpToCard(targetCard, index) {
+            if (index === currentCardIndex) return;
+            
+            currentCardIndex = index;
+            const targetPos = positionNinjaOnCard(targetCard);
+            
+            ninja.classList.remove('landed');
+            ninja.classList.add('mid-air');
+            
+            ninja.style.left = targetPos.left + 'px';
+            ninja.style.top = targetPos.top + 'px';
+            
+            if (landingTimeout) clearTimeout(landingTimeout);
+            
+            landingTimeout = setTimeout(() => {
+                ninja.classList.remove('mid-air');
+                ninja.classList.add('landed');
+            }, 1200); 
+        }
+        
+        function jumpToNextCard() {
+            let nextIndex = Math.floor(Math.random() * cards.length);
+            while (nextIndex === currentCardIndex && cards.length > 1) {
+                nextIndex = Math.floor(Math.random() * cards.length);
+            }
+            jumpToCard(cards[nextIndex], nextIndex);
+        }
+        
+        // Start automatic jumps
+        autoJumpTimer = setInterval(jumpToNextCard, 5500);
+        
+        // Hover listeners for instant reactive jumping
+        cards.forEach((card, idx) => {
+            card.addEventListener('mouseenter', () => {
+                if (autoJumpTimer) {
+                    clearInterval(autoJumpTimer);
+                    autoJumpTimer = null;
+                }
+                jumpToCard(card, idx);
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                if (!autoJumpTimer) {
+                    autoJumpTimer = setInterval(jumpToNextCard, 5500);
+                }
+            });
+        });
+        
+        window.addEventListener('resize', () => {
+            const activeCard = cards[currentCardIndex];
+            const pos = positionNinjaOnCard(activeCard);
+            ninja.style.left = pos.left + 'px';
+            ninja.style.top = pos.top + 'px';
+        });
+    }
+
+    // ==========================================
+    // 3D PRICING CYLINDER ROTATION CONTROLLER
+    // ==========================================
+    const cylinder = document.getElementById('pricing-cylinder');
+    const cylinderCards = document.querySelectorAll('.cylinder-card');
+    const cylinderDots = document.querySelectorAll('.cylinder-dot');
+    const prevBtn = document.getElementById('cylinder-prev');
+    const nextBtn = document.getElementById('cylinder-next');
+    
+    if (cylinder && cylinderCards.length > 0) {
+        let activeIndex = 0;
+        let isTransitioning = false;
+        
+        function rotateCylinder(index) {
+            if (isTransitioning) return;
+            isTransitioning = true;
+            
+            activeIndex = (index + 4) % 4;
+            const angle = -activeIndex * 90;
+            cylinder.style.transform = `rotateY(${angle}deg)`;
+            
+            cylinderCards.forEach((card, i) => {
+                if (i === activeIndex) {
+                    card.classList.add('front-active');
+                } else {
+                    card.classList.remove('front-active');
+                }
+            });
+            
+            cylinderDots.forEach((dot, i) => {
+                if (i === activeIndex) {
+                    dot.classList.add('active');
+                } else {
+                    dot.classList.remove('active');
+                }
+            });
+            
+            setTimeout(() => {
+                isTransitioning = false;
+            }, 800);
+        }
+        
+        rotateCylinder(0);
+        
+        $(window).on('scroll', function() {
+            if ($(window).width() <= 768) return;
+            
+            const sec = $('.pricing-section');
+            if (sec.length === 0) return;
+            
+            const scrollTop = $(window).scrollTop();
+            const secTop = sec.offset().top;
+            const secHeight = sec.outerHeight();
+            const windowHeight = $(window).height();
+            
+            if (scrollTop + windowHeight > secTop + 100 && scrollTop < secTop + secHeight - 100) {
+                const scrollInside = scrollTop + windowHeight / 2 - secTop;
+                const ratio = Math.max(0, Math.min(1, scrollInside / secHeight));
+                const targetIndex = Math.min(3, Math.floor(ratio * 4));
+                if (targetIndex !== activeIndex) {
+                    rotateCylinder(targetIndex);
+                }
+            }
+        });
+        
+        if (prevBtn) {
+            prevBtn.addEventListener('click', () => {
+                rotateCylinder(activeIndex - 1);
+            });
+        }
+        if (nextBtn) {
+            nextBtn.addEventListener('click', () => {
+                rotateCylinder(activeIndex + 1);
+            });
+        }
+        
+        cylinderDots.forEach((dot, idx) => {
+            dot.addEventListener('click', () => {
+                rotateCylinder(idx);
+            });
+        });
+    }
+
 });
             </script>
 

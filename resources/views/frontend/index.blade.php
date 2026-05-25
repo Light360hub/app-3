@@ -80,22 +80,23 @@
      <img src="{{ asset('assets/images/cyber_ninja_avatar.png') }}" class="ninja-image img-fluid" alt="Cyber Ninja">
      <div class="ninja-shockwave"></div>
   </div>
-<div class="row justify-content-center mb-4">
+<div class="games-grid">
 @php
                         $category_lists = Helper::productCategoryList('all')->sortBy('id')->take(10);
                     @endphp
                     @foreach($category_lists as $category)
-<div class="col-lg-3 col-sm-3 col-12">
-  <div class="categ-descrptn">
-   <a href="<?=url('product-cat'.'/'.$category->slug)?>" class="categ-wlnk"> 
-    <div class="categ-img position-relative overflow-hidden"> 
-        <img src="{{ env('WEBSITE_URL') . $category->photo }}" class="img-fluid" alt="{{ __('common.game_category_alt') }}"> 
+  <div class="game-card categ-descrptn">
+   <a href="<?=url('product-cat'.'/'.$category->slug)?>" class="game-card-link"> 
+    <div class="game-card-image-wrapper categ-img"> 
+        <img src="{{ env('WEBSITE_URL') . $category->photo }}" class="game-card-img" alt="{{ __('common.game_category_alt') }}"> 
+        <div class="game-card-overlay"></div>
+        <span class="game-card-status-tag">SYSTEM ONLINE</span>
      </div>   
-    <div class="tab-qtext">   
-     <p> {{ $category->title }} </p>   
+    <div class="game-card-details tab-qtext">   
+     <h3 class="game-card-title">{{ $category->title }}</h3>   
+     <span class="game-card-action-btn">LAUNCH CONSOLE ➔</span>
     </div>
   </a>    
- </div>
  </div>
 @endforeach
 </div>
@@ -448,6 +449,8 @@ $(document).ready(function () {
     
     if (cards.length > 0 && ninja) {
         let currentCardIndex = Math.floor(Math.random() * cards.length);
+        let autoJumpTimer = null;
+        let landingTimeout = null;
         
         function positionNinjaOnCard(card) {
             const container = document.querySelector('.categ-info');
@@ -468,16 +471,13 @@ $(document).ready(function () {
         
         setTimeout(() => {
             ninja.classList.add('active');
+            ninja.classList.add('landed');
         }, 150);
         
-        function jumpToNextCard() {
-            let nextIndex = Math.floor(Math.random() * cards.length);
-            while (nextIndex === currentCardIndex && cards.length > 1) {
-                nextIndex = Math.floor(Math.random() * cards.length);
-            }
+        function jumpToCard(targetCard, index) {
+            if (index === currentCardIndex) return;
             
-            currentCardIndex = nextIndex;
-            const targetCard = cards[currentCardIndex];
+            currentCardIndex = index;
             const targetPos = positionNinjaOnCard(targetCard);
             
             ninja.classList.remove('landed');
@@ -486,13 +486,41 @@ $(document).ready(function () {
             ninja.style.left = targetPos.left + 'px';
             ninja.style.top = targetPos.top + 'px';
             
-            setTimeout(() => {
+            if (landingTimeout) clearTimeout(landingTimeout);
+            
+            landingTimeout = setTimeout(() => {
                 ninja.classList.remove('mid-air');
                 ninja.classList.add('landed');
             }, 1200); 
         }
         
-        setInterval(jumpToNextCard, 5500);
+        function jumpToNextCard() {
+            let nextIndex = Math.floor(Math.random() * cards.length);
+            while (nextIndex === currentCardIndex && cards.length > 1) {
+                nextIndex = Math.floor(Math.random() * cards.length);
+            }
+            jumpToCard(cards[nextIndex], nextIndex);
+        }
+        
+        // Start automatic jumps
+        autoJumpTimer = setInterval(jumpToNextCard, 5500);
+        
+        // Hover listeners for instant reactive jumping
+        cards.forEach((card, idx) => {
+            card.addEventListener('mouseenter', () => {
+                if (autoJumpTimer) {
+                    clearInterval(autoJumpTimer);
+                    autoJumpTimer = null;
+                }
+                jumpToCard(card, idx);
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                if (!autoJumpTimer) {
+                    autoJumpTimer = setInterval(jumpToNextCard, 5500);
+                }
+            });
+        });
         
         window.addEventListener('resize', () => {
             const activeCard = cards[currentCardIndex];

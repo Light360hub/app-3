@@ -94,50 +94,49 @@ header.header-section.style2::after {
     text-transform: uppercase !important;
     color: rgba(255, 255, 255, 0.75) !important;
     padding: 10px 22px !important;
-    border-radius: 6px !important;
+    border-radius: 8px !important;
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
     position: relative;
+    border: 1px solid transparent !important;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    display: block !important;
 }
 
-/* High-tech Sliding Brackets on Hover */
+/* High-tech Glowing Glassmorphic Pill and Laser Sweep bottom indicators */
 .menu > li > a::before {
-    content: '[';
-    position: absolute;
-    left: 4px;
-    opacity: 0;
-    transform: translateX(6px);
-    color: var(--aurora-cyan);
-    font-weight: 300;
-    transition: all 0.3s ease;
+    content: none !important;
 }
 
 .menu > li > a::after {
-    content: ']';
-    position: absolute;
-    right: 4px;
-    opacity: 0;
-    transform: translateX(-6px);
-    color: var(--aurora-cyan);
-    font-weight: 300;
-    transition: all 0.3s ease;
-}
-
-.menu > li > a:hover::before,
-.menu > li > a.active::before {
-    opacity: 1;
-    transform: translateX(0);
+    content: '' !important;
+    position: absolute !important;
+    bottom: 0 !important;
+    left: 20% !important;
+    width: 60% !important;
+    height: 2px !important;
+    background: linear-gradient(90deg, transparent, var(--aurora-cyan), transparent) !important;
+    opacity: 0 !important;
+    transform: scaleX(0) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    box-shadow: 0 1px 8px var(--aurora-cyan) !important;
 }
 
 .menu > li > a:hover::after,
 .menu > li > a.active::after {
-    opacity: 1;
-    transform: translateX(0);
+    opacity: 1 !important;
+    transform: scaleX(1) !important;
 }
 
 .menu > li > a:hover,
 .menu > li > a.active {
     color: var(--aurora-cyan) !important;
-    background: rgba(0, 242, 254, 0.05) !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border-color: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
     text-shadow: 0 0 8px rgba(0, 242, 254, 0.6) !important;
 }
 
@@ -175,7 +174,8 @@ header.header-section.style2::after {
     display: block !important;
 }
 
-.menu li .submenu li a {
+.menu li .submenu li a,
+.menu li .submenu li a.dropdown-item {
     font-family: 'Rajdhani', sans-serif !important;
     font-size: 14px !important;
     font-weight: 600 !important;
@@ -190,14 +190,21 @@ header.header-section.style2::after {
     display: block !important;
     white-space: normal !important;
     word-break: break-word !important;
+    background-color: transparent !important;
+    background: transparent !important;
 }
 
-.menu li .submenu li a:hover {
+.menu li .submenu li a:hover,
+.menu li .submenu li a.dropdown-item:hover,
+.menu li .submenu li a.dropdown-item:focus,
+.menu li .submenu li a.dropdown-item:active {
     color: var(--aurora-cyan) !important;
+    background-color: transparent !important;
     background: linear-gradient(90deg, rgba(0, 242, 254, 0.12) 0%, transparent 100%) !important;
     padding-left: 30px !important;
-    border-left: 3px solid var(--aurora-cyan) !important;
+    border-left: 3px solid transparent !important;
     text-shadow: 0 0 8px rgba(0, 242, 254, 0.5) !important;
+    text-decoration: none !important;
 }
 
 .darr::after {
@@ -334,7 +341,7 @@ main {
     border: 1px solid var(--obsidian-border) !important;
     border-radius: 16px !important;
     padding: 45px !important;
-    max-width: 910px !important;
+    width: min(30vw, 450px) !important;
     box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 
                 inset 0 1px 0 rgba(255, 255, 255, 0.05),
                 0 0 30px rgba(139, 92, 246, 0.1) !important;
@@ -500,83 +507,145 @@ main {
     transform: translateY(20px) !important;
 }
 
-.categ-info .row > div:nth-child(odd) {
-    transform: translateY(-15px) !important;
+/* Symmetrical Bento CSS Grid */
+.games-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+    gap: 24px !important;
+    margin-bottom: 40px !important;
+    width: 100% !important;
 }
 
-.categ-info .row > div:nth-child(3n+1) .categ-descrptn {
-    border-radius: 20px 0 20px 0 !important;
-    transform: rotate(-1.5deg) !important;
-}
-
-.categ-info .row > div:nth-child(3n+2) .categ-descrptn {
-    border-radius: 0 20px 0 20px !important;
-    transform: rotate(1.2deg) !important;
-}
-
-.categ-info .row > div:nth-child(3n+3) .categ-descrptn {
-    border-radius: 12px !important;
-    transform: rotate(-0.5deg) !important;
-}
-
-/* Asymmetric 3D Perspective Card overrides */
+/* Symmetrical Glassmorphic gaming cards */
 .categ-descrptn {
-    background: var(--obsidian-panel) !important;
-    border: 1px solid var(--obsidian-border) !important;
+    background: rgba(15, 11, 33, 0.65) !important;
+    border: 1px solid rgba(139, 92, 246, 0.2) !important;
+    border-radius: 16px !important;
     overflow: hidden !important;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
-    margin-bottom: 30px !important;
-    perspective: 1000px !important;
-    transform-style: preserve-3d !important;
-    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), 
-                box-shadow 0.5s ease, 
-                border-color 0.5s ease !important;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    position: relative !important;
+    transform: none !important;
+    perspective: none !important;
+    transform-style: flat !important;
 }
 
-/* Hover popping cards out in 3D perspective */
-.categ-info .row > div .categ-descrptn:hover {
-    transform: translateY(-12px) rotateX(12deg) rotateY(-8deg) translateZ(20px) !important;
-    border-color: var(--aurora-cyan) !important;
-    box-shadow: 0 20px 45px rgba(0, 242, 254, 0.35), 0 5px 15px rgba(139, 92, 246, 0.25) !important;
+/* Card Zoom & Aspect Ratio */
+.game-card-image-wrapper {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    aspect-ratio: 4 / 5 !important;
+    border-bottom: 1px solid rgba(139, 92, 246, 0.15) !important;
 }
 
-.categ-img img {
-    transition: transform 0.6s ease !important;
+.game-card-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
 }
 
-.categ-descrptn:hover .categ-img img {
-    transform: scale(1.12) translateZ(10px) !important;
-}
-
-.tab-qtext {
-    background: rgba(13, 9, 26, 0.95) !important;
-    border-top: 1px solid var(--obsidian-border) !important;
-    padding: 16px 10px !important;
-    transition: all 0.3s ease !important;
-    text-align: center !important;
-    transform-style: preserve-3d !important;
-}
-
-.categ-descrptn:hover .tab-qtext {
-    background: rgba(139, 92, 246, 0.1) !important;
-    border-top-color: var(--aurora-cyan) !important;
-}
-
-.tab-qtext p {
+/* HUD online status tags */
+.game-card-status-tag {
+    position: absolute !important;
+    top: 12px !important;
+    left: 12px !important;
+    background: rgba(8, 5, 14, 0.85) !important;
+    border: 1px solid var(--aurora-cyan) !important;
+    color: var(--aurora-cyan) !important;
     font-family: 'Orbitron', sans-serif !important;
-    font-size: 14px !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+    z-index: 10 !important;
+    text-shadow: 0 0 4px rgba(0, 242, 254, 0.5) !important;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4) !important;
+    transition: all 0.3s ease !important;
+}
+
+/* Vignette overlay */
+.game-card-overlay {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    background: linear-gradient(180deg, rgba(8, 5, 14, 0.1) 0%, rgba(8, 5, 14, 0.7) 100%) !important;
+    z-index: 2 !important;
+    transition: all 0.4s ease !important;
+}
+
+/* Details Footer block */
+.tab-qtext {
+    background: rgba(7, 4, 13, 0.9) !important;
+    padding: 16px 20px !important;
+    border-top: none !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+}
+
+.game-card-title {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 15px !important;
     font-weight: 700 !important;
     text-transform: uppercase !important;
     letter-spacing: 1px !important;
-    color: #e2e8f0 !important;
-    margin: 0 !important;
+    color: #fff !important;
+    margin: 0 0 8px 0 !important;
     transition: all 0.3s ease !important;
-    transform: translateZ(5px) !important; /* lifts text in 3D space */
 }
 
-.categ-descrptn:hover .tab-qtext p {
+.game-card-action-btn {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
     color: var(--aurora-cyan) !important;
-    text-shadow: 0 0 8px rgba(0, 242, 254, 0.6) !important;
+    opacity: 0.7 !important;
+    transition: all 0.3s ease !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* Interactive Hover States */
+.game-card:hover {
+    transform: translateY(-10px) !important;
+    border-color: var(--aurora-cyan) !important;
+    box-shadow: 0 20px 40px rgba(0, 242, 254, 0.25), 
+                0 0 25px rgba(139, 92, 246, 0.15) !important;
+}
+
+.game-card:hover .game-card-img {
+    transform: none !important;
+}
+
+.game-card:hover .game-card-overlay {
+    background: linear-gradient(180deg, rgba(0, 242, 254, 0.05) 0%, rgba(139, 92, 246, 0.3) 100%) !important;
+}
+
+.game-card:hover .game-card-status-tag {
+    background: var(--aurora-cyan) !important;
+    color: #08050e !important;
+    text-shadow: none !important;
+    box-shadow: 0 0 10px var(--aurora-cyan) !important;
+}
+
+.game-card:hover .game-card-title {
+    color: var(--aurora-cyan) !important;
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.5) !important;
+}
+
+.game-card:hover .game-card-action-btn {
+    opacity: 1 !important;
+    transform: translateX(4px) !important;
+    color: var(--aurora-pink) !important;
 }
 
 /* Cyber Ninja Event Styles */
@@ -1251,10 +1320,24 @@ main {
     border: 1px solid rgba(0, 242, 254, 0.3) !important;
     color: var(--aurora-cyan) !important;
     height: 52px !important;
-    line-height: 50px !important;
     border-radius: 8px !important;
     text-align: center !important;
     text-shadow: 0 0 5px rgba(0, 242, 254, 0.5) !important;
+    width: 100% !important;
+    max-width: 60px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    float: none !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+}
+
+.point-winfo form .row {
+    align-items: flex-end !important;
 }
 
 /* Console Input Labels */
@@ -1413,6 +1496,7 @@ main {
         margin-left: 20px !important;
         margin-right: 20px !important;
         padding: 25px !important;
+        width: calc(100% - 40px) !important;
     }
     .banner-cslde .content .title {
         font-size: 2rem !important;
@@ -1425,5 +1509,9 @@ main {
     }
     .curency_xicn {
         margin-bottom: 15px !important;
+    }
+    .point-winfo form .row > div:first-child {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
     }
 }
