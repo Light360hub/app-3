@@ -1,0 +1,1429 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Outfit:wght@300;400;600;800&family=Rajdhani:wght@500;600;700&display=swap');
+
+/* ==========================================
+   THEME PALETTE & VARIABLES (COSMIC OBSIDIAN)
+   ========================================== */
+:root {
+    --cosmic-bg-dark: #08050e;
+    --cosmic-bg-light: #0d091a;
+    --obsidian-panel: rgba(19, 15, 38, 0.72);
+    --obsidian-border: rgba(139, 92, 246, 0.25);
+    --aurora-cyan: #00f2fe;
+    --aurora-purple: #8b5cf6;
+    --aurora-pink: #ec4899;
+    --cyber-gold: #f59e0b;
+}
+
+/* ==========================================
+   AESTHETIC SCROLLBARS & BASICS
+   ========================================== */
+body {
+    background-color: var(--cosmic-bg-dark) !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+::-webkit-scrollbar-track {
+    background: #08050e;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--aurora-purple);
+    border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--aurora-cyan);
+}
+
+/* ==========================================
+   HIGH-TECH GLASS NAVIGATION HEADER
+   ========================================== */
+header.header-section.style2 {
+    background: rgba(13, 9, 26, 0.72) !important;
+    backdrop-filter: blur(20px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+    border-bottom: 1px solid var(--obsidian-border) !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 0 15px rgba(139, 92, 246, 0.1) !important;
+    height: auto !important;
+    min-height: 60px;
+    transition: all 0.4s ease-in-out !important;
+}
+
+/* Laser Neon Accent Line at the Bottom of Header */
+header.header-section.style2::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, 
+        rgba(139, 92, 246, 0) 0%, 
+        var(--aurora-purple) 25%, 
+        var(--aurora-cyan) 50%, 
+        var(--aurora-pink) 75%, 
+        rgba(236, 72, 153, 0) 100%
+    );
+    z-index: 100;
+    box-shadow: 0 2px 10px rgba(139, 92, 246, 0.5);
+}
+
+.header-bottom {
+    padding: 10px 0px !important;
+}
+
+/* Main Navigation Menu */
+.menu {
+    display: flex;
+    align-items: center;
+    margin-bottom: 0;
+}
+
+.menu > li {
+    margin-right: 18px !important;
+}
+
+.menu > li > a {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.8px !important;
+    text-transform: uppercase !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+    padding: 10px 22px !important;
+    border-radius: 6px !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    position: relative;
+}
+
+/* High-tech Sliding Brackets on Hover */
+.menu > li > a::before {
+    content: '[';
+    position: absolute;
+    left: 4px;
+    opacity: 0;
+    transform: translateX(6px);
+    color: var(--aurora-cyan);
+    font-weight: 300;
+    transition: all 0.3s ease;
+}
+
+.menu > li > a::after {
+    content: ']';
+    position: absolute;
+    right: 4px;
+    opacity: 0;
+    transform: translateX(-6px);
+    color: var(--aurora-cyan);
+    font-weight: 300;
+    transition: all 0.3s ease;
+}
+
+.menu > li > a:hover::before,
+.menu > li > a.active::before {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.menu > li > a:hover::after,
+.menu > li > a.active::after {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.menu > li > a:hover,
+.menu > li > a.active {
+    color: var(--aurora-cyan) !important;
+    background: rgba(0, 242, 254, 0.05) !important;
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.6) !important;
+}
+
+/* Submenu dropdown glassmorphism styling */
+.menu li .submenu {
+    background: rgba(13, 9, 26, 0.92) !important;
+    backdrop-filter: blur(25px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(25px) saturate(180%) !important;
+    border: 1px solid var(--obsidian-border) !important;
+    border-radius: 8px !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 0 15px rgba(139, 92, 246, 0.15) !important;
+    padding: 15px 0 !important;
+    transform: translateY(20px) !important;
+    transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1) !important;
+    width: 240px !important;
+}
+
+/* Specific styling for long game submenu */
+.menu li .submenu.game_ulst {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.menu li:hover > .submenu {
+    transform: translateY(0px) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+.menu li .submenu li {
+    margin-right: 0 !important;
+    width: 100% !important;
+    display: block !important;
+}
+
+.menu li .submenu li a {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px !important;
+    color: rgba(220, 225, 235, 0.85) !important;
+    padding: 8px 24px !important;
+    height: auto !important;
+    line-height: normal !important;
+    border-radius: 0px !important;
+    transition: all 0.25s ease !important;
+    border-left: 3px solid transparent;
+    display: block !important;
+    white-space: normal !important;
+    word-break: break-word !important;
+}
+
+.menu li .submenu li a:hover {
+    color: var(--aurora-cyan) !important;
+    background: linear-gradient(90deg, rgba(0, 242, 254, 0.12) 0%, transparent 100%) !important;
+    padding-left: 30px !important;
+    border-left: 3px solid var(--aurora-cyan) !important;
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.5) !important;
+}
+
+.darr::after {
+    content: ' ▾';
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+/* User points credits indicator styling */
+.dash-epnt1 {
+    color: var(--aurora-cyan) !important;
+    background: rgba(0, 242, 254, 0.08) !important;
+    border: 1px solid rgba(0, 242, 254, 0.25) !important;
+    padding: 3px 10px !important;
+    border-radius: 4px !important;
+    font-weight: 700 !important;
+    font-family: 'Orbitron', sans-serif !important;
+    text-shadow: 0 0 5px rgba(0, 242, 254, 0.6) !important;
+    animation: neonPulse 2.5s infinite ease-in-out;
+}
+
+@keyframes neonPulse {
+    0%, 100% { box-shadow: 0 0 8px rgba(0, 242, 254, 0.2); }
+    50% { box-shadow: 0 0 15px rgba(0, 242, 254, 0.5); }
+}
+
+/* Cart Icon Badge & Spacing */
+.cart-ninfo {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    padding: 10px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cart-ninfo i {
+    font-size: 22px !important;
+    color: rgba(255, 255, 255, 0.8) !important;
+    transition: all 0.3s ease !important;
+}
+
+.cart-ninfo:hover i {
+    color: var(--aurora-pink) !important;
+    text-shadow: 0 0 8px rgba(236, 72, 153, 0.6) !important;
+}
+
+.cart_info {
+    position: absolute !important;
+    top: -2px !important;
+    right: -5px !important;
+    background: linear-gradient(135deg, var(--aurora-pink) 0%, #ff5e62 100%) !important;
+    color: #fff !important;
+    font-size: 11px !important;
+    width: 18px !important;
+    height: 18px !important;
+    line-height: 18px !important;
+    border-radius: 50% !important;
+    text-align: center !important;
+    box-shadow: 0 0 8px rgba(236, 72, 153, 0.6) !important;
+    font-weight: 700 !important;
+    animation: pulseRed 2.5s infinite ease-in-out;
+}
+
+@keyframes pulseRed {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 8px rgba(236, 72, 153, 0.5); }
+    50% { transform: scale(1.15); box-shadow: 0 0 15px rgba(236, 72, 153, 0.8); }
+}
+
+.flag-image {
+    width: 20px;
+    height: auto;
+    border-radius: 2px;
+    vertical-align: middle;
+    margin-right: 6px;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+
+/* ==========================================
+   HOMEPAGE GENERAL THEME UPGRADES (NEW GEN)
+   ========================================== */
+
+main {
+    background: radial-gradient(circle at center, var(--cosmic-bg-light) 0%, var(--cosmic-bg-dark) 100%) !important;
+    color: #e2e8f0 !important;
+    font-family: 'Outfit', sans-serif !important;
+    padding-top: 60px !important;
+}
+
+/* 1. Hero Banner Slider Overrides & Animations */
+.banner-cslde {
+    margin: 30px 0px !important;
+}
+
+.banner-cslde .fitem::before {
+    background: radial-gradient(circle at 60%, rgba(8, 5, 14, 0.15) 0%, var(--cosmic-bg-dark) 90%) !important;
+}
+
+/* Smooth physics curves for slider moves */
+.fitem {
+    border-radius: 16px !important;
+    border: 2px solid rgba(255, 255, 255, 0.05) !important;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6) !important;
+    transition: left 0.85s cubic-bezier(0.25, 1, 0.5, 1), 
+                top 0.85s cubic-bezier(0.25, 1, 0.5, 1), 
+                width 0.85s cubic-bezier(0.25, 1, 0.5, 1), 
+                height 0.85s cubic-bezier(0.25, 1, 0.5, 1), 
+                transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                box-shadow 0.3s ease !important;
+}
+
+.fitem:nth-child(1), .fitem:nth-child(2) {
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+}
+
+/* Interactive stack preview cards (items 3, 4, 5) */
+.fitem:nth-child(n+3) {
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3), 0 0 0 1px rgba(0, 242, 254, 0.25) !important;
+}
+
+.fitem:nth-child(n+3):hover {
+    transform: translateY(-53%) scale(1.06) !important;
+    box-shadow: 0 15px 35px rgba(0, 242, 254, 0.5), 0 0 0 2px var(--aurora-cyan) !important;
+}
+
+.banner-cslde .content {
+    background: var(--obsidian-panel) !important;
+    backdrop-filter: blur(15px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
+    border: 1px solid var(--obsidian-border) !important;
+    border-radius: 16px !important;
+    padding: 45px !important;
+    max-width: 910px !important;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 0 30px rgba(139, 92, 246, 0.1) !important;
+    margin-left: 80px !important;
+    z-index: 5 !important;
+    position: relative !important;
+}
+
+/* Futuristic Micro Tag in Hero content */
+.banner-cslde .content::before {
+    content: '[ CORE INSTANCE ONLINE ]' !important;
+    display: block !important;
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 11px !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    color: var(--aurora-cyan) !important;
+    margin-bottom: 15px !important;
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.6) !important;
+}
+
+.banner-cslde .content .title {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 2.8rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #fff !important;
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.4) !important;
+    margin-bottom: 20px !important;
+    line-height: 1.15 !important;
+}
+
+.banner-cslde .content .description {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 300 !important;
+    font-size: 15px !important;
+    color: rgba(226, 232, 240, 0.8) !important;
+    margin-bottom: 35px !important;
+    line-height: 1.65 !important;
+}
+
+.banner-cslde .content button,
+.banner-cslde .content .create-account-btn {
+    font-family: 'Orbitron', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    padding: 14px 35px !important;
+    border-radius: 4px !important;
+    background: linear-gradient(135deg, var(--aurora-purple) 0%, var(--aurora-pink) 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 0 15px rgba(139, 92, 246, 0.4) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    cursor: pointer;
+    display: inline-block;
+    text-align: center;
+}
+
+.banner-cslde .content button:hover,
+.banner-cslde .content .create-account-btn:hover {
+    transform: translateY(-3px) scale(1.03) !important;
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.6) !important;
+    background: linear-gradient(135deg, var(--aurora-cyan) 0%, var(--aurora-purple) 100%) !important;
+}
+
+/* Staggered entrance animations for text elements in the ACTIVE slide (nth-child(2)) */
+.fitem:nth-child(2) .content::before {
+    opacity: 0;
+    transform: translateY(15px);
+    animation: sliderTextUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0s forwards !important;
+}
+
+.fitem:nth-child(2) .content .title {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: sliderTextUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.15s forwards !important;
+}
+
+.fitem:nth-child(2) .content .description {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: sliderTextUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.3s forwards !important;
+}
+
+.fitem:nth-child(2) .content button,
+.fitem:nth-child(2) .content .create-account-btn {
+    opacity: 0;
+    transform: translateY(25px);
+    animation: sliderTextUp 0.8s cubic-bezier(0.25, 1, 0.5, 1) 0.45s forwards !important;
+}
+
+@keyframes sliderTextUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Cybernetic Navigation arrow triggers */
+.banner-cslde nav.nav {
+    z-index: 10 !important;
+}
+
+.banner-cslde nav.nav .btn {
+    background: rgba(13, 9, 26, 0.85) !important;
+    border: 1px solid var(--obsidian-border) !important;
+    color: var(--aurora-cyan) !important;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.banner-cslde nav.nav .btn:hover {
+    background: var(--aurora-cyan) !important;
+    color: #0c131d !important;
+    border-color: var(--aurora-cyan) !important;
+    box-shadow: 0 0 18px rgba(0, 242, 254, 0.6) !important;
+    transform: scale(1.15) !important;
+}
+
+
+/* 2. Game Collection / Category Section Overrides */
+.categ-section {
+    background: var(--cosmic-bg-dark) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+}
+
+.ehead-wttle {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 2.2rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    color: #fff !important;
+    text-align: center !important;
+    margin-bottom: 40px !important;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.3) !important;
+}
+
+.ehead-wttle::after {
+    content: '' !important;
+    display: block !important;
+    width: 100px !important;
+    height: 3px !important;
+    background: linear-gradient(90deg, var(--aurora-cyan), var(--aurora-purple), var(--aurora-pink)) !important;
+    margin: 18px auto 0 !important;
+    box-shadow: 0 0 8px rgba(139, 92, 246, 0.6) !important;
+}
+
+/* Asymmetric Staggered Grid Collage (Disrupted arrangement) */
+.categ-info {
+    position: relative !important;
+    padding: 30px 0 !important;
+}
+
+.categ-info .row > div {
+    transition: all 0.5s ease !important;
+}
+
+.categ-info .row > div:nth-child(even) {
+    transform: translateY(20px) !important;
+}
+
+.categ-info .row > div:nth-child(odd) {
+    transform: translateY(-15px) !important;
+}
+
+.categ-info .row > div:nth-child(3n+1) .categ-descrptn {
+    border-radius: 20px 0 20px 0 !important;
+    transform: rotate(-1.5deg) !important;
+}
+
+.categ-info .row > div:nth-child(3n+2) .categ-descrptn {
+    border-radius: 0 20px 0 20px !important;
+    transform: rotate(1.2deg) !important;
+}
+
+.categ-info .row > div:nth-child(3n+3) .categ-descrptn {
+    border-radius: 12px !important;
+    transform: rotate(-0.5deg) !important;
+}
+
+/* Asymmetric 3D Perspective Card overrides */
+.categ-descrptn {
+    background: var(--obsidian-panel) !important;
+    border: 1px solid var(--obsidian-border) !important;
+    overflow: hidden !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5) !important;
+    margin-bottom: 30px !important;
+    perspective: 1000px !important;
+    transform-style: preserve-3d !important;
+    transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), 
+                box-shadow 0.5s ease, 
+                border-color 0.5s ease !important;
+}
+
+/* Hover popping cards out in 3D perspective */
+.categ-info .row > div .categ-descrptn:hover {
+    transform: translateY(-12px) rotateX(12deg) rotateY(-8deg) translateZ(20px) !important;
+    border-color: var(--aurora-cyan) !important;
+    box-shadow: 0 20px 45px rgba(0, 242, 254, 0.35), 0 5px 15px rgba(139, 92, 246, 0.25) !important;
+}
+
+.categ-img img {
+    transition: transform 0.6s ease !important;
+}
+
+.categ-descrptn:hover .categ-img img {
+    transform: scale(1.12) translateZ(10px) !important;
+}
+
+.tab-qtext {
+    background: rgba(13, 9, 26, 0.95) !important;
+    border-top: 1px solid var(--obsidian-border) !important;
+    padding: 16px 10px !important;
+    transition: all 0.3s ease !important;
+    text-align: center !important;
+    transform-style: preserve-3d !important;
+}
+
+.categ-descrptn:hover .tab-qtext {
+    background: rgba(139, 92, 246, 0.1) !important;
+    border-top-color: var(--aurora-cyan) !important;
+}
+
+.tab-qtext p {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #e2e8f0 !important;
+    margin: 0 !important;
+    transition: all 0.3s ease !important;
+    transform: translateZ(5px) !important; /* lifts text in 3D space */
+}
+
+.categ-descrptn:hover .tab-qtext p {
+    color: var(--aurora-cyan) !important;
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.6) !important;
+}
+
+/* Cyber Ninja Event Styles */
+.cyber-ninja-container {
+    position: absolute;
+    width: 50px;
+    height: 50px;
+    z-index: 1000;
+    pointer-events: none;
+    transition: left 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94), 
+                top 1.2s cubic-bezier(0.18, 0.89, 0.32, 1.28) !important;
+    transform-origin: center bottom;
+    display: none;
+}
+
+.cyber-ninja-container.active {
+    display: block !important;
+}
+
+.ninja-image {
+    width: 65px !important;
+    height: auto !important;
+    filter: drop-shadow(0 0 10px rgba(0, 242, 254, 0.7)) !important;
+    transition: transform 1.2s linear;
+    mix-blend-mode: screen !important;
+}
+
+/* Mid-air spin flip */
+.cyber-ninja-container.mid-air .ninja-image {
+    animation: midAirFlip 1.2s linear forwards !important;
+}
+
+@keyframes midAirFlip {
+    0% { transform: rotate(0deg) scaleY(1); }
+    50% { transform: rotate(180deg) scaleY(0.8); }
+    100% { transform: rotate(360deg) scaleY(1); }
+}
+
+/* Landing crouching impact & dust ring */
+.cyber-ninja-container.landed {
+    animation: landSquash 0.35s ease-out forwards !important;
+}
+
+@keyframes landSquash {
+    0% { transform: scale(1.15, 0.75); }
+    50% { transform: scale(0.9, 1.05); }
+    100% { transform: scale(1, 1); }
+}
+
+.ninja-shockwave {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translate(-50%, 50%) scale(0);
+    width: 60px;
+    height: 15px;
+    border-radius: 50%;
+    border: 2px solid var(--aurora-cyan);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cyber-ninja-container.landed .ninja-shockwave {
+    animation: shockwaveExplosion 0.5s cubic-bezier(0.1, 0.8, 0.3, 1) forwards !important;
+}
+
+@keyframes shockwaveExplosion {
+    0% { transform: translate(-50%, 50%) scale(0.2); opacity: 1; border-color: var(--aurora-cyan); }
+    50% { border-color: var(--aurora-pink); }
+    100% { transform: translate(-50%, 50%) scale(1.2); opacity: 0; }
+}
+
+/* Points disclaimer banner style */
+.popin-up {
+    background: rgba(13, 9, 26, 0.6) !important;
+    border-top: 1px solid var(--obsidian-border) !important;
+    border-bottom: 1px solid var(--obsidian-border) !important;
+    padding: 14px 0 !important;
+    text-align: center !important;
+    font-family: 'Rajdhani', sans-serif !important;
+    font-weight: 700 !important;
+    font-size: 15px !important;
+    letter-spacing: 1px !important;
+}
+
+.popin-up p {
+    margin: 0 !important;
+    text-shadow: 0 0 8px rgba(151, 243, 18, 0.4) !important;
+}
+
+
+/* 3. Fuel Your Gameplay Steps Overrides */
+.tf-about {
+    background: var(--cosmic-bg-light) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+}
+
+.tf-heading.style-2 .heading {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 2.4rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: #fff !important;
+    margin-bottom: 20px !important;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.4) !important;
+}
+
+.tf-heading.style-2 p {
+    font-size: 15px !important;
+    color: rgba(226, 232, 240, 0.75) !important;
+    line-height: 1.6 !important;
+}
+
+/* High-visibility cybernetic panels for steps */
+.tf-step {
+    background: rgba(18, 14, 38, 0.85) !important;
+    backdrop-filter: blur(15px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(15px) saturate(180%) !important;
+    border: 1px solid rgba(139, 92, 246, 0.4) !important;
+    border-radius: 0 16px 0 16px !important; /* Asymmetric corners */
+    padding: 30px !important;
+    margin-bottom: 30px !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    position: relative !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 
+                inset 0 0 15px rgba(139, 92, 246, 0.2) !important;
+}
+
+/* Connective Glowing Stepper Arrow Lines (Desktop Flowchart) */
+@media (min-width: 992px) {
+    .tf-about .row > div:not(:last-child) .tf-step::after {
+        content: '→' !important;
+        position: absolute;
+        right: -25px;
+        top: 50%;
+        transform: translateY(-50%);
+        font-family: 'Orbitron', sans-serif !important;
+        font-size: 28px !important;
+        font-weight: 700 !important;
+        color: var(--aurora-cyan) !important;
+        text-shadow: 0 0 10px var(--aurora-cyan) !important;
+        z-index: 10;
+        pointer-events: none;
+    }
+}
+
+.tf-step::before {
+    content: '' !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 4px !important;
+    height: 100% !important;
+    background: var(--aurora-purple) !important;
+    border-radius: 0 0 0 16px !important;
+    opacity: 0.5 !important;
+    transition: opacity 0.3s ease, background-color 0.3s ease !important;
+}
+
+.tf-step:hover {
+    transform: translateY(-5px) scale(1.02) !important;
+    border-color: var(--aurora-cyan) !important;
+    box-shadow: 0 15px 35px rgba(0, 242, 254, 0.25), 
+                inset 0 0 15px rgba(0, 242, 254, 0.15) !important;
+}
+
+.tf-step:hover::before {
+    opacity: 1 !important;
+    background: var(--aurora-cyan) !important;
+}
+
+.tf-step .sub-number {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 2.2rem !important;
+    font-weight: 900 !important;
+    color: var(--aurora-purple) !important;
+    text-shadow: 0 0 8px rgba(139, 92, 246, 0.6) !important;
+    margin-bottom: 12px !important;
+    position: static !important;
+    line-height: normal !important;
+    transition: all 0.3s ease !important;
+}
+
+.tf-step:hover .sub-number {
+    color: var(--aurora-cyan) !important;
+    text-shadow: 0 0 12px var(--aurora-cyan) !important;
+}
+
+.tf-step p {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 300 !important;
+    font-size: 14px !important;
+    color: rgba(226, 232, 240, 0.85) !important;
+    margin: 0 !important;
+    line-height: 1.6 !important;
+}
+
+
+/* 4. Pricing / Multiplier Tiers Overrides (Sci-Fi Cut Corners) */
+.pricing-section {
+    background: var(--cosmic-bg-dark) !important;
+    padding: 80px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+}
+
+.pricing-section .sec-title h2 {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 2.4rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    color: #fff !important;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.4) !important;
+    margin-bottom: 40px !important;
+}
+
+/* 3D Cylindrical Tiers structure overrides */
+.cylinder-outer {
+    position: relative;
+    width: 100%;
+    overflow: visible !important;
+}
+
+.cylinder-wrapper {
+    perspective: 900px !important; /* Strengthens perspective focal length for massive 3D depth! */
+    height: 480px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: visible !important;
+    margin: 40px 0 !important;
+}
+
+.cylinder-container {
+    width: 280px;
+    height: 420px;
+    position: relative;
+    transform-style: preserve-3d !important;
+    transition: transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+.cylinder-card {
+    position: absolute !important;
+    left: 0;
+    top: 0;
+    width: 280px !important;
+    height: 420px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    transform-style: preserve-3d !important;
+    backface-visibility: hidden !important;
+    transition: opacity 0.6s ease, filter 0.6s ease, transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+}
+
+/* Perfect 3D Cylinder scale and translate offsets per active state */
+.cylinder-card[style*="--card-index: 0"] { transform: rotateY(0deg) translateZ(360px) scale(0.8) !important; }
+.cylinder-card[style*="--card-index: 0"].front-active { transform: rotateY(0deg) translateZ(360px) scale(1.05) !important; }
+
+.cylinder-card[style*="--card-index: 1"] { transform: rotateY(90deg) translateZ(360px) scale(0.8) !important; }
+.cylinder-card[style*="--card-index: 1"].front-active { transform: rotateY(90deg) translateZ(360px) scale(1.05) !important; }
+
+.cylinder-card[style*="--card-index: 2"] { transform: rotateY(180deg) translateZ(360px) scale(0.8) !important; }
+.cylinder-card[style*="--card-index: 2"].front-active { transform: rotateY(180deg) translateZ(360px) scale(1.05) !important; }
+
+.cylinder-card[style*="--card-index: 3"] { transform: rotateY(270deg) translateZ(360px) scale(0.8) !important; }
+.cylinder-card[style*="--card-index: 3"].front-active { transform: rotateY(270deg) translateZ(360px) scale(1.05) !important; }
+
+/* Dynamic front active focal elements */
+.cylinder-card.front-active {
+    opacity: 1 !important;
+    filter: none !important;
+    z-index: 10 !important;
+}
+
+/* Inactive cards get realistic 3D depth-of-field blur & darkening */
+.cylinder-card:not(.front-active) {
+    opacity: 0.25 !important;
+    filter: blur(2px) brightness(0.35) saturate(70%) !important;
+    pointer-events: none !important;
+}
+
+/* Cylinder dot controller triggers overlay */
+.cylinder-nav {
+    position: relative !important;
+    z-index: 30 !important;
+}
+
+.cylinder-btn {
+    background: rgba(13, 9, 26, 0.85) !important;
+    border: 1px solid var(--obsidian-border) !important;
+    color: var(--aurora-cyan) !important;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 0 10px rgba(0, 242, 254, 0.2) !important;
+    transition: all 0.3s ease;
+}
+
+.cylinder-btn:hover {
+    background: var(--aurora-cyan) !important;
+    color: #0c131d !important;
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.6) !important;
+    border-color: var(--aurora-cyan) !important;
+    transform: scale(1.1) !important;
+}
+
+.cylinder-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.15);
+    margin: 0 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.cylinder-dot.active {
+    background: var(--aurora-cyan) !important;
+    box-shadow: 0 0 8px var(--aurora-cyan) !important;
+    width: 24px !important;
+    border-radius: 5px !important;
+}
+
+.pricing-block .inner-box {
+    background: var(--obsidian-panel) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--obsidian-border) !important;
+    padding: 35px 25px !important;
+    text-align: center !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    position: relative !important;
+    overflow: hidden !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5) !important;
+    height: 100% !important;
+    
+    /* ASYMMETRICAL SCI-FI CUT CORNER */
+    border-radius: 12px !important;
+    clip-path: polygon(0 0, 100% 0, 100% 86%, 86% 100%, 0 100%) !important;
+}
+
+.pricing-block .icon-box .icon-outer i {
+    font-size: 42px !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+    transition: all 0.3s ease !important;
+}
+
+.pricing-block .price-box .title {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: rgba(255, 255, 255, 0.85) !important;
+    margin-top: 15px !important;
+    margin-bottom: 8px !important;
+}
+
+.pricing-block .price-box .price {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    color: var(--aurora-cyan) !important;
+    text-shadow: 0 0 10px rgba(0, 242, 254, 0.3) !important;
+    margin-bottom: 20px !important;
+}
+
+.pricing-block .features li {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 22px !important;
+    font-weight: 900 !important;
+    color: #fff !important;
+    list-style: none !important;
+    padding: 0 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+}
+
+/* Tier Specific Sci-Fi Highlights */
+
+/* Tier 1 - Steel Gray standard */
+.pricing-block:nth-child(1) .inner-box:hover {
+    transform: translateY(-5px) !important;
+    border-color: rgba(255, 255, 255, 0.25) !important;
+    box-shadow: 0 15px 30px rgba(255, 255, 255, 0.05) !important;
+}
+.pricing-block:nth-child(1) .icon-box .icon-outer i {
+    color: #a0aec0 !important;
+}
+
+/* Tier 2 - Diamond Gold */
+.pricing-block:nth-child(2) .inner-box {
+    border-color: rgba(245, 158, 11, 0.15) !important;
+}
+.pricing-block:nth-child(2) .inner-box:hover {
+    transform: translateY(-5px) !important;
+    border-color: var(--cyber-gold) !important;
+    box-shadow: 0 15px 30px rgba(245, 158, 11, 0.2) !important;
+}
+.pricing-block:nth-child(2) .icon-box .icon-outer i {
+    color: var(--cyber-gold) !important;
+    text-shadow: 0 0 12px rgba(245, 158, 11, 0.5) !important;
+}
+.pricing-block:nth-child(2) .price-box .title {
+    color: var(--cyber-gold) !important;
+}
+
+/* Tier 3 - Cosmic Cyan */
+.pricing-block:nth-child(3) .inner-box {
+    border-color: rgba(0, 242, 254, 0.15) !important;
+}
+.pricing-block:nth-child(3) .inner-box:hover {
+    transform: translateY(-5px) !important;
+    border-color: var(--aurora-cyan) !important;
+    box-shadow: 0 15px 30px rgba(0, 242, 254, 0.3) !important;
+}
+.pricing-block:nth-child(3) .icon-box .icon-outer i {
+    color: var(--aurora-cyan) !important;
+    text-shadow: 0 0 15px rgba(0, 242, 254, 0.7) !important;
+}
+.pricing-block:nth-child(3) .price-box .price {
+    color: var(--aurora-cyan) !important;
+}
+
+/* Tier 4 - Cyber Pink best deal (Pulsing holographic overlay) */
+.pricing-block:nth-child(4) .inner-box {
+    border: 1px solid rgba(236, 72, 153, 0.25) !important;
+    animation: hyperPulse 3.5s infinite ease-in-out !important;
+}
+
+.pricing-block:nth-child(4) .inner-box::after {
+    content: '[ BEST DEAL ]' !important;
+    position: absolute !important;
+    top: 15px !important;
+    right: 15px !important;
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 9px !important;
+    font-weight: 700 !important;
+    color: var(--aurora-pink) !important;
+    text-shadow: 0 0 6px rgba(236, 72, 153, 0.8) !important;
+}
+
+@keyframes hyperPulse {
+    0%, 100% { border-color: rgba(236, 72, 153, 0.25); box-shadow: 0 15px 35px rgba(0,0,0,0.5); }
+    50% { border-color: var(--aurora-pink); box-shadow: 0 15px 35px rgba(236, 72, 153, 0.2); }
+}
+
+.pricing-block:nth-child(4) .inner-box:hover {
+    transform: translateY(-5px) !important;
+    border-color: var(--aurora-pink) !important;
+    box-shadow: 0 15px 30px rgba(236, 72, 153, 0.35) !important;
+    animation: none !important;
+}
+.pricing-block:nth-child(4) .icon-box .icon-outer i {
+    color: var(--aurora-pink) !important;
+    text-shadow: 0 0 15px rgba(236, 72, 153, 0.7) !important;
+}
+.pricing-block:nth-child(4) .price-box .title {
+    color: var(--aurora-pink) !important;
+}
+.pricing-block:nth-child(4) .price-box .price {
+    color: var(--aurora-pink) !important;
+    text-shadow: 0 0 10px rgba(236, 72, 153, 0.4) !important;
+}
+.pricing-block:nth-child(4) .features li {
+    color: var(--aurora-pink) !important;
+    text-shadow: 0 0 8px rgba(236, 72, 153, 0.5) !important;
+}
+
+/* Mobile responsive overrides (flatten out 3D cylinder into list for scroll usability) */
+@media (max-width: 768px) {
+    .cylinder-wrapper {
+        height: auto !important;
+        perspective: none !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+        margin: 20px 0 !important;
+    }
+    .cylinder-container {
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 20px !important;
+    }
+    .cylinder-card {
+        position: relative !important;
+        width: 100% !important;
+        height: auto !important;
+        transform: none !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        clip-path: none !important; /* allow standard borders on mobile */
+    }
+    .pricing-block .inner-box {
+        clip-path: none !important;
+        border-radius: 12px !important;
+    }
+    .cylinder-nav {
+        display: none !important;
+    }
+}
+
+
+/* 5. How It Works Section Overrides */
+.section-work {
+    background: var(--cosmic-bg-light) !important;
+    padding: 80px 0 !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.02) !important;
+}
+
+.section-work .tf-heading .heading {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 2.4rem !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: #fff !important;
+    text-shadow: 0 0 10px rgba(139, 92, 246, 0.4) !important;
+    margin-bottom: 10px !important;
+}
+
+.section-work .tf-heading p.title {
+    font-size: 15px !important;
+    color: rgba(226, 232, 240, 0.75) !important;
+}
+
+/* Asymmetric holographic box for work descriptions */
+.tf-work.style-2 {
+    background: linear-gradient(135deg, rgba(23, 15, 41, 0.6) 0%, rgba(13, 9, 26, 0.8) 100%) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1px solid var(--obsidian-border) !important;
+    border-radius: 16px 0 16px 0 !important; /* Asymmetric cut */
+    padding: 35px 25px !important;
+    text-align: center !important;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    height: 100% !important;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4) !important;
+}
+
+.tf-work.style-2:hover {
+    transform: translateY(-8px) !important;
+    border-color: var(--aurora-cyan) !important;
+    box-shadow: 0 15px 30px rgba(0, 242, 254, 0.15) !important;
+}
+
+/* Filter tint standard illustrations to cool violet-cyan tones */
+.tf-work.style-2 .image img {
+    width: 60px !important;
+    height: auto !important;
+    margin-bottom: 25px !important;
+    filter: hue-rotate(240deg) brightness(1.2) drop-shadow(0 0 8px var(--aurora-purple)) !important;
+    transition: all 0.4s ease !important;
+}
+
+.tf-work.style-2:hover .image img {
+    transform: scale(1.15) rotate(5deg) !important;
+    filter: hue-rotate(185deg) brightness(1.3) drop-shadow(0 0 10px var(--aurora-cyan)) !important;
+}
+
+.tf-work.style-2 h5.step {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.8px !important;
+    color: #fff !important;
+    margin-bottom: 15px !important;
+}
+
+.tf-work.style-2 p.title {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 300 !important;
+    font-size: 13px !important;
+    color: rgba(226, 232, 240, 0.75) !important;
+    line-height: 1.55 !important;
+}
+
+
+/* 6. Points Top-up Console Dashboard Overrides (COMMAND CONSOLE) */
+.epoint-form {
+    background: var(--cosmic-bg-dark) !important;
+    padding: 80px 0 !important;
+}
+
+.point-winfo {
+    background: #0f0b21 !important;
+    border: 1px solid var(--obsidian-border) !important;
+    border-radius: 24px !important;
+    padding: 50px 40px !important;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.8), 
+                inset 0 1px 0 rgba(255, 255, 255, 0.05),
+                0 0 40px rgba(139, 92, 246, 0.1) !important;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Console framing lines */
+.point-winfo::before {
+    content: '[' !important;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--aurora-cyan);
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    opacity: 0.4;
+}
+
+.point-winfo::after {
+    content: ']' !important;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    font-weight: 300;
+    color: var(--aurora-cyan);
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    opacity: 0.4;
+}
+
+.point-winfo .text-center p {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    color: var(--aurora-pink) !important;
+    text-shadow: 0 0 8px rgba(236, 72, 153, 0.5) !important;
+}
+
+.point-winfo h4 {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 2.2rem !important;
+    font-weight: 900 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    color: #fff !important;
+    margin-bottom: 10px !important;
+    text-shadow: 0 0 15px rgba(139, 92, 246, 0.3) !important;
+}
+
+.point-winfo .text-center p:nth-child(3) {
+    font-family: 'Outfit', sans-serif !important;
+    font-weight: 300 !important;
+    font-size: 14px !important;
+    color: rgba(226, 232, 240, 0.8) !important;
+    text-shadow: none !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+    margin-bottom: 30px !important;
+}
+
+/* High-tech currency icon wrapper */
+.curency_xicn {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 20px !important;
+    font-weight: 700 !important;
+    background: rgba(0, 242, 254, 0.08) !important;
+    border: 1px solid rgba(0, 242, 254, 0.3) !important;
+    color: var(--aurora-cyan) !important;
+    height: 52px !important;
+    line-height: 50px !important;
+    border-radius: 8px !important;
+    text-align: center !important;
+    text-shadow: 0 0 5px rgba(0, 242, 254, 0.5) !important;
+}
+
+/* Console Input Labels */
+.point-winfo label.form-label {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.5px !important;
+    color: rgba(226, 232, 240, 0.7) !important;
+    margin-bottom: 8px !important;
+    display: block;
+}
+
+/* Monospace digital console inputs */
+.point-winfo input.form-control {
+    background: #07040d !important;
+    border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    border-radius: 8px !important;
+    height: 52px !important;
+    color: #fff !important;
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1px !important;
+    padding: 10px 18px !important;
+    transition: all 0.3s ease !important;
+}
+
+.point-winfo input.form-control:focus {
+    outline: none !important;
+    border-color: var(--aurora-purple) !important;
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.4) !important;
+    background: #0d091a !important;
+}
+
+/* Readonly points console target */
+.point-winfo input.form-control.pnter-text {
+    background: rgba(0, 242, 254, 0.03) !important;
+    border-color: rgba(0, 242, 254, 0.25) !important;
+    color: var(--aurora-cyan) !important;
+    text-shadow: 0 0 8px rgba(0, 242, 254, 0.5) !important;
+}
+
+/* Submit Add to Cart Button (Holographic Launch Key) */
+.point-winfo button.default-button {
+    font-family: 'Orbitron', sans-serif !important;
+    font-weight: 900 !important;
+    font-size: 15px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 2px !important;
+    padding: 14px 45px !important;
+    border-radius: 4px !important;
+    background: linear-gradient(135deg, var(--aurora-purple) 0%, var(--aurora-pink) 100%) !important;
+    color: #fff !important;
+    border: none !important;
+    box-shadow: 0 0 20px rgba(139, 92, 246, 0.5) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    cursor: pointer;
+    margin-top: 20px !important;
+}
+
+.point-winfo button.default-button:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.7) !important;
+    background: linear-gradient(135deg, var(--aurora-cyan) 0%, var(--aurora-purple) 100%) !important;
+}
+
+
+/* ==========================================
+   MOBILE & RESPONSIVE COMPATIBILITY
+   ========================================== */
+@media(max-width: 991px) {
+    .menu {
+        background: rgba(13, 9, 26, 0.96) !important;
+        backdrop-filter: blur(20px) saturate(180%) !important;
+        -webkit-backdrop-filter: blur(20px) saturate(180%) !important;
+        border: 1px solid var(--obsidian-border) !important;
+        border-top: none !important;
+        border-radius: 0 0 12px 12px !important;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8) !important;
+        padding: 20px 10px !important;
+        display: none;
+    }
+    
+    .menu.active {
+        display: block !important;
+    }
+    
+    .menu li {
+        margin-right: 0 !important;
+        width: 100% !important;
+        margin-bottom: 5px;
+    }
+    
+    .menu li a {
+        font-family: 'Rajdhani', sans-serif !important;
+        font-size: 16px !important;
+        font-weight: 700 !important;
+        padding: 12px 20px !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.04) !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        transition: all 0.25s ease !important;
+        border-radius: 0 !important;
+    }
+    
+    .menu li a::before, .menu li a::after {
+        display: none !important; /* Hide sliding brackets on mobile drawers for clean structure */
+    }
+    
+    .menu li a:hover {
+        background: rgba(139, 92, 246, 0.08) !important;
+        color: var(--aurora-cyan) !important;
+        padding-left: 28px !important;
+    }
+    
+    .menu li .submenu {
+        position: relative !important;
+        top: 0 !important;
+        width: 100% !important;
+        transform: none !important;
+        background: rgba(0, 0, 0, 0.2) !important;
+        box-shadow: none !important;
+        border: none !important;
+        padding: 0 !important;
+        margin-top: 5px !important;
+        display: none; 
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+    
+    .menu li.open .submenu {
+        display: block !important;
+    }
+    
+    .menu li .submenu li a {
+        padding: 10px 30px !important;
+        border-left: 3px solid transparent !important;
+    }
+    
+    .menu li .submenu li a:hover {
+        padding-left: 36px !important;
+        border-left: 3px solid var(--aurora-cyan) !important;
+        background: rgba(0, 242, 254, 0.05) !important;
+    }
+    
+    /* Toggle Hamburger Icon */
+    .header-bar span {
+        background-color: var(--aurora-cyan) !important;
+        box-shadow: 0 0 6px rgba(0, 242, 254, 0.8) !important;
+    }
+}
+
+@media(max-width: 768px) {
+    .banner-cslde .content {
+        margin-left: 20px !important;
+        margin-right: 20px !important;
+        padding: 25px !important;
+    }
+    .banner-cslde .content .title {
+        font-size: 2rem !important;
+    }
+    .point-winfo {
+        padding: 30px 20px !important;
+    }
+    .point-winfo::before, .point-winfo::after {
+        display: none !important;
+    }
+    .curency_xicn {
+        margin-bottom: 15px !important;
+    }
+}
