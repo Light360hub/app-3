@@ -4,7 +4,9 @@
       "WebFetch(domain:127.0.0.1)",
       "Bash(php artisan *)",
       "Bash(git checkout *)",
-      "Bash(Select-Object Length, Name)"
+      "Bash(Select-Object Length, Name)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:api.github.com)"
     ]
   }
 }

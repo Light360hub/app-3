@@ -651,5 +651,6 @@ document.addEventListener('click',activate,false);
         $(this).find('.heart').toggleClass("is-active");
     });
 </script>
+<script src="https://cdn.jsdelivr.net/gh/Abhisheksahu-unlink/cdn-common-components@main/common-components.js" defer></script>
 </body>
 </html>

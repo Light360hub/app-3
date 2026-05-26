@@ -139,7 +139,7 @@ print '<img src="'.url('assets/img/united-kingdom.png').'" class=" flag-image"> 
                    <!--end grid section -->
                    <div class="col-xl-1 col-lg-1 col-sm-12">
                      <div class="cart-ninfo position-relative">
-                              <i class="icofont-cart-alt"></i>   
+                              <i class="icofont-cart-alt "></i>   
                                 @if(Helper::getAllProductFromCart())
                                 <b class="cart_info">{{ Helper::totalCartQuantity() }}</b>
                                 @else

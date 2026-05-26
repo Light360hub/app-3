@@ -200,101 +200,6 @@
         </div>
     </div>
 </section>
-   <section class="pricing-section">
-        <div class="container">
-            <div class="sec-title text-center">
-                <h2>{{ __('common.bonus_tier_title') }}</h2>
-            </div>
-            <div class="tier-cards-grid">
-
-                <!-- Tier I -->
-                <div class="tier-face tier-1">
-                    <div class="tier-inner">
-                        <div class="tier-badge-wrap">
-                            <span class="tier-roman">I</span>
-                            <span class="tier-name">{{ __('common.bonus_standard') }}</span>
-                        </div>
-                        <div class="tier-mult-display">
-                            <span class="mult-num">1</span><span class="mult-x">x</span>
-                        </div>
-                        <div class="tier-range-label">{{ __('common.1x_points') }}</div>
-                        <div class="tier-price-range">
-                            {{ session('currency') === 'JPY' ? '¥1 – ¥100,000' : '$1 – $600' }}
-                        </div>
-                        <div class="tier-power-bar">
-                            <div class="tier-power-fill" data-width="20"></div>
-                        </div>
-                        <div class="tier-power-label">POWER LEVEL ▸ 20%</div>
-                    </div>
-                </div>
-
-                <!-- Tier II -->
-                <div class="tier-face tier-2">
-                    <div class="tier-inner">
-                        <div class="tier-badge-wrap">
-                            <span class="tier-roman">II</span>
-                            <span class="tier-name">{{ __('common.bonus_50_extra') }}</span>
-                        </div>
-                        <div class="tier-mult-display">
-                            <span class="mult-num">1.5</span><span class="mult-x">x</span>
-                        </div>
-                        <div class="tier-range-label">{{ __('common.1.5x_points') }}</div>
-                        <div class="tier-price-range">
-                            {{ session('currency') === 'JPY' ? '¥100,001 – ¥300,000' : '$601 – $2,000' }}
-                        </div>
-                        <div class="tier-power-bar">
-                            <div class="tier-power-fill" data-width="40"></div>
-                        </div>
-                        <div class="tier-power-label">POWER LEVEL ▸ 40%</div>
-                    </div>
-                </div>
-
-                <!-- Tier III -->
-                <div class="tier-face tier-3">
-                    <div class="tier-inner">
-                        <div class="tier-badge-wrap">
-                            <span class="tier-roman">III</span>
-                            <span class="tier-name">{{ __('common.bonus_100_extra') }}</span>
-                        </div>
-                        <div class="tier-mult-display">
-                            <span class="mult-num">2</span><span class="mult-x">x</span>
-                        </div>
-                        <div class="tier-range-label">{{ __('common.2x_points') }}</div>
-                        <div class="tier-price-range">
-                            {{ session('currency') === 'JPY' ? '¥300,001 – ¥500,000' : '$2,001 – $3,200' }}
-                        </div>
-                        <div class="tier-power-bar">
-                            <div class="tier-power-fill" data-width="65"></div>
-                        </div>
-                        <div class="tier-power-label">POWER LEVEL ▸ 65%</div>
-                    </div>
-                </div>
-
-                <!-- Tier IV -->
-                <div class="tier-face tier-4">
-                    <span class="tier-best-badge">[ BEST DEAL ]</span>
-                    <div class="tier-inner">
-                        <div class="tier-badge-wrap">
-                            <span class="tier-roman">IV</span>
-                            <span class="tier-name">{{ __('common.bonus_400_extra') }}</span>
-                        </div>
-                        <div class="tier-mult-display">
-                            <span class="mult-num">5</span><span class="mult-x">x</span>
-                        </div>
-                        <div class="tier-range-label">{{ __('common.5x_points') }}</div>
-                        <div class="tier-price-range">
-                            {{ session('currency') === 'JPY' ? '¥500,001+' : '$3,201+' }}
-                        </div>
-                        <div class="tier-power-bar">
-                            <div class="tier-power-fill" data-width="100"></div>
-                        </div>
-                        <div class="tier-power-label">POWER LEVEL ▸ 100%</div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
         <section class="tf-section section-work">
                 <div class="container">
                     <div class="row">   
@@ -350,50 +255,34 @@
                     </div>
 
                 </div>
-            </section>  
-       <section class="epoint-form">
-        <div class="container">
-           <div class="point-winfo mt-5 mb-4">
-    <div class="text-center mb-4">   
-      <p>{{ __('common.disclaimer_note') }}</p>
-<h4>{{ __('common.start_recharge_title') }}</h4>
-<p>{{ __('common.start_recharge_text') }}</p>
-<div class="clearfix"></div>
-<a href="javascript:void(0)" class="clck-winfo"><strong> {{ __('common.start_recharge_button') }} </strong></a>
-    </div>
-
-<form action="{{route('points-add-to-cart')}}" method="POST">
-					                  @csrf    
-<div class="row justify-content-center m-0">
-
-       <div class="col-xl-1 col-lg-1 col-md-2 col-sm-12 pe-0">
-           <p class="curency_xicn mb-0"> {{ Helper::getCurrencySymbol(session('currency'))}} </p>
-           </div>
-
-        <div class="col-xl-4 col-lg-4 col-md-5 col-sm-12">
-            <label class="form-label">{{ __('common.label_amount') }}</label>
-            <input type="hidden" name="quant[1]" value="1" id="quantity">
-                               <input type="hidden" name="slug" value="points">
-              <input type="number" class="form-control" placeholder="{{ __('common.placeholder_amount', ['currency' => Helper::getCurrencySymbol(session('currency'))]) }}" min="1" name="price" id="price" required>
-       </div>
-       
-<div class="col-xl-4 col-lg-4 col-md-5 col-sm-12 p-0">
-      <label class="form-label">{{ __('common.label_points') }}</label>
-       
-     <input type="number" class="form-control pnter-text" placeholder="{{ __('common.placeholder_points') }}" min="1" name="points" id="points" required readonly>
-</div>  
-</div>
-<!-- end row section -->
- <div class="text-center mt-4">
-     <button class="default-button mt-0" type="submit"> {{ __('common.add_cart') }} </button>
-</div>
-
-     </form>    
-</div>
-</div>  
+            </section> 
+            <div class="container"> 
+               <points-purchase-form
+                    variant="cosmic"
+                    theme="dark"  
+                    layout="horizontal"
+                    currency-symbol="{{ Helper::getCurrencySymbol(session('currency', 'USD')) }}"
+                    action="{{ route('points-add-to-cart') }}"
+                    csrf="{{ csrf_token() }}"
+                    button-text="Purchase Points"
+                    button-background="#2df4a1"
+                    button-color="#ffffff"
+                    border-radius="8px"
+                    topup-title="{{ __('common.points_topup_title') }}"
+                    topup-icon="{{ asset('assets/images/section-title-icon.png') }}"
+                    topup-tagline="{{ __('common.points_topup_tagline') }}"
+                    topup-intro="{{ __('common.points_topup_intro_1') }}"
+                    topup-disclaimer="{{ __('common.disclaimer') }}"
+                    recharge-title="{{ __('common.start_recharge_title') }}"
+                    recharge-text="{{ __('common.start_recharge_text') }}"
+                    tiers='[
+                        {"min":1,"max":630,"multiplier":1,"label":"$1 - $630","benefit":"Standard points"},
+                        {"min":631,"max":1880,"multiplier":1.5,"label":"$631 - $1,880","benefit":"50% extra points"},
+                        {"min":1881,"max":3125,"multiplier":2,"label":"$1,881 - $3,125","benefit":"100% extra points"},
+                        {"min":3126,"max":999999999,"multiplier":5,"label":"$3,126+","benefit":"400% extra points"}
+                    ]'
+                ></points-purchase-form>
             </div>
-          
-      </section>  
 
 
  
@@ -401,42 +290,9 @@
 </main>
 @endsection
         @push('scripts')
+<script type="module" src="https://cdn.jsdelivr.net/gh/Abhisheksahu-unlink/cdn-common-components@main/common-components.js"></script>
    <script>
 $(document).ready(function () {
-
-    let currency = "{{ session('currency') }}";
-
-    function calpoints(amount) {
-        amount = parseFloat(amount);
-        if (isNaN(amount) || amount <= 0) return 0;
-
-        let points = amount;
-
-        if (currency === "USD") {
-
-            if (amount <= 600) points = amount;
-            else if (amount <= 2000) points = amount * 1.5;
-            else if (amount <= 3200) points = amount * 2;
-            else points = amount * 5;
-
-        } else if (currency === "JPY") {
-
-            if (amount <= 100000) points = amount;
-            else if (amount <= 300000) points = amount * 1.5;
-            else if (amount <= 500000) points = amount * 2;
-            else points = amount * 5;
-
-        } else if (currency === "HKD") {
-            points = amount / 8;
-        }
-
-        return Math.floor(points);
-    }
-
-    $('#price').on('input', function () {
-        let value = $(this).val();
-        $('#points').val(calpoints(value));
-    });
 
     // ==========================================
     // CYBER NINJA — Arc Jump System
@@ -593,22 +449,8 @@ $(document).ready(function () {
         });
     }
 
-    // Power bar animate on entry
-    const tierFills = document.querySelectorAll('.tier-power-fill');
-    const tierSection = document.querySelector('.pricing-section');
-    if (tierFills.length > 0 && tierSection) {
-        let tierAnimated = false;
-        new IntersectionObserver((entries) => {
-            entries.forEach(e => {
-                if (e.isIntersecting && !tierAnimated) {
-                    tierAnimated = true;
-                    tierFills.forEach(f => { f.style.width = f.getAttribute('data-width') + '%'; });
-                }
-            });
-        }, { threshold: 0.2 }).observe(tierSection);
-    }
-
 });
+
 </script>
 
 

@@ -3,17 +3,18 @@
 @section('main-content')
 	<main>
     <!-- Page Header Section -->
-    <section class="pageheader-section" >
-        <div class="container">
-            <div class="section-wrapper text-center text-uppercase">
-                <h2 class="pageheader-title">{{ __('common.cart') }}</h2>
+    <section class="pageheader-section login-pageheader login-pageheader--video">
+        <video class="login-ph-video" autoplay muted loop playsinline preload="auto">
+            <source src="{{ asset('assets/images/125392-733383543_medium.mp4') }}" type="video/mp4">
+        </video>
+        <div class="login-ph-video-overlay"></div>
+        <div class="container bq-ph-content">
+            <div class="section-wrapper text-center">
+                <h2 class="login-ph-title">{{ strtoupper(__('common.cart')) }}</h2>
+                <p class="login-ph-sub">REVIEW YOUR SELECTED ITEMS BEFORE CHECKOUT</p>
                 <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb justify-content-center mb-0">
-                        <li class="breadcrumb-item">
-                            <a href="{{ route('home') }}">
-                                {{ __('common.home') }} <span class="ficon"> / </span>
-                            </a>
-                        </li>
+                    <ol class="breadcrumb justify-content-center mb-0 login-ph-breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }}</a></li>
                         <li class="breadcrumb-item active" aria-current="page">{{ __('common.cart') }}</li>
                     </ol>
                 </nav>
