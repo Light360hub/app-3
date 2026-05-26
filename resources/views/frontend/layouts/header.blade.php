@@ -24,9 +24,7 @@
                             <li class="menu-item-has-children"><a href="{{ route('pages', 'about-us') }}">{{ __('common.about')}}</a></li>
                             <li class="menu-item-has-children">
                                 
-                                <a class="darr">{{ __('common.our_games')}} 
-
-</a>
+                                <a href="javascript:void(0)" class="darr">{{ __('common.our_games')}}</a>
                                 
                                 <ul class="submenu game_ulst">
                                 @php $categories = Helper::productCategoryList("all"); @endphp
@@ -159,123 +157,97 @@ print '<img src="'.url('assets/img/united-kingdom.png').'" class=" flag-image"> 
     </div>
 </header>
 <!-- ==========Header Section Ends Here========== -->
- <!-- Offcanvas Area Start -->
+<!-- Cart Sidebar -->
 <div class="cartfix-area">
     <div class="cartcanvas__info">
-        <div class="offcanvas__wrapper">
-            <div class="cartcanvas__content">
-                <div class="mb-5 d-flex justify-content-between align-items-center border-bottom pb-3">
-                    <h5 class="me-auto">{{ __('common.shopping_cart') }}</h5>
-                    <div class="cartcanvas__close">
-                        <i class="icofont-close"></i>
-                    </div>
-                </div>
-                <!-- end header title section -->
+
+        {{-- Header --}}
+        <div class="bq-cart__header">
+            <div class="bq-cart__title-block">
+                <i class="icofont-cart-alt bq-cart__icon"></i>
+                <span class="bq-cart__title">{{ __('common.shopping_cart') }}</span>
                 @if(Helper::cartCount())
-                <ul class="cart-list">
-                   
-                        @foreach(Helper::getAllProductFromCart() as $key => $cart)
-        @if(isset($cart->product['id']) && $cart->product['id'] > 6)
-                    
-                            <li class="d-flex position-relative align-items-center">
-                                <a href="{{ route('cart-delete', $cart->id) }}" class="remove-item">
-                                    <i class="icofont-trash"></i>
-                                </a>
-                                 <!--$product_id=$cart->product['id'];-->
-                                @php 
-                               
-                    $photo=explode(',',$cart->product['photo']);
- $product_detail= App\Models\Product::getProductBySlug($cart->product->slug); 
-                    
-$m=Helper::getProductPriceByCurrency(session('currency'), $cart->product);
-                                
-                   
-            $a=$cart['price']-$product_detail->price;
-            $hours=$a/20; $basic=$product_detail->price; 
-            $perhour=20;                             
-                                                        
-                    @endphp
-                                <!-- <img src="{{ url($photo[0]) }}" class="img-fluid cart-img me-3" alt="game-img"> -->
-                                <div class="cart-info me-4">                                  
-                                    <a href="{{ route('product-detail', $cart->product->slug) }}">{{ $cart->product['title'] }}</a>
-                                    @if($a>0)  
-                                    <p class="mb-0 text-white" style="font-size: unset;"> <span>{{number_format($basic,0)}} +</span></p>                                
-                                   
-                                    <div class="product-hours-group"><h5>{{$hours}} {{ __('common.hours') }}</h5> 
-                                    <a href="{{ route('trainingdelete', $cart->id) }}"><i class="icofont-close"></i></a>  
-                                       <h6 class="mb-0">( {{$hours}} X {{number_format($perhour, 0)}} )</h6>  </div>
-                                    @endif
-                                    <p class="mb-0">= {{number_format($cart['price'], 0)}}  Points   </p>
-                                </div>
-                            </li>
-                 
-        @else
-     <li class="d-flex position-relative align-items-center">
-                                <a href="{{ route('cart-delete', $cart->id) }}" class="remove-item">
-                                    <i class="icofont-close"></i>
-                                </a>
-                                 <!--$product_id=$cart->product['id'];-->
-                                @php 
-                               
-                    $photo=explode(',',$cart->product['photo']);
- $product_detail= App\Models\Product::getProductBySlug($cart->product->slug); 
-                    
-$m=Helper::getProductPriceByCurrency(session('currency'), $cart->product);
-                                      
-$user_id = auth()->check() ? auth()->id() : session('guest');        
-$points = App\Models\Cart::where('user_id', $user_id)->where('order_id',null)->pluck('points')->first();         
-                    @endphp
-                                <!-- <img src="{{ url($photo[0]) }}" class="img-fluid cart-img me-3" alt="game-img"> -->
-                                <div class="cart-info me-4">
-                                  
-                                    <a href="{{ route('product-detail', $cart->product->slug) }}">{{ $points.' '.$cart->product['title'] }}</a>
-                                    
-                                    <p class="mb-0">= {{ Helper::getCurrencySymbol(session('currency')) }} 
-     {{number_format($cart['price'], session('currency')=='JPY' ? 0 : 2)}}                                         
-                                       </p>
-                                </div>
-                            </li>          
-        @endif            
-                        @endforeach
-                    
-                </ul>
-                @if(isset($cart->product['id']) && $cart->product['id'] > 6)
-                <div class="cart-footer border-top mt-3 pt-3 pb-3 d-flex align-items-center mb-3">
-                    @php
-                        $total_amount = Helper::totalCartPrice();
-                    @endphp
-                    <h5 class="me-auto fw-bold mb-0">{{ __('common.total') }} :</h5>
-                    <span class="prce-uinfo">
-                        {{number_format($total_amount, 0)}} Points                                  
-                    </span>
-                </div>
-                <div class="cart-btn d-flex justify-content-center">
-             
-                     <a href="{{ route('gamecart') }}" class="default-button me-5">{{ __('common.redeem_cart') }}</a>
-                    
-                </div>
-                @else
-                <div class="cart-footer border-top mt-3 pt-3 pb-3 d-flex align-items-center mb-3">
-                    @php
-                        $total_amount = Helper::totalCartPrice();
-                    @endphp
-                    <h5 class="me-auto fw-bold mb-0">{{ __('common.total') }} :</h5>
-                    <span class="prce-uinfo">{{ Helper::getCurrencySymbol(session('currency')) }}
-  {{number_format($total_amount, session('currency')=='JPY' ? 0 : 2)}}                         
-                    </span>
-                </div>
-                <div class="cart-btn d-flex justify-content-center">
-                        <a href="{{ route('cart') }}" class="default-button me-5 ">{{ __('common.view_cart') }}</a>
-                        <a href="{{ route('checkout') }}" class="default-button">{{ __('common.checkout') }}</a> 
-                   
-                </div>
+                <span class="bq-cart__badge">{{ Helper::totalCartQuantity() }}</span>
                 @endif
+            </div>
+            <button class="cartcanvas__close bq-cart__close" aria-label="Close cart">
+                <i class="icofont-close"></i>
+            </button>
+        </div>
+        <div class="bq-cart__sweep"></div>
+
+        {{-- Body --}}
+        <div class="bq-cart__body">
+            @if(Helper::cartCount())
+            <ul class="bq-cart__list">
+                @foreach(Helper::getAllProductFromCart() as $key => $cart)
+                @if(isset($cart->product['id']) && $cart->product['id'] > 6)
+                    @php
+                        $product_detail = App\Models\Product::getProductBySlug($cart->product->slug);
+                        $a = $cart['price'] - $product_detail->price;
+                        $hours = $a / 20; $basic = $product_detail->price; $perhour = 20;
+                    @endphp
+                    <li class="bq-cart__item">
+                        <div class="bq-cart__item-info">
+                            <a href="{{ route('product-detail', $cart->product->slug) }}" class="bq-cart__item-name">{{ $cart->product['title'] }}</a>
+                            @if($a > 0)
+                            <p class="bq-cart__item-base">{{ number_format($basic, 0) }} pts base</p>
+                            <div class="bq-cart__hours-tag">
+                                <span>{{ $hours }} {{ __('common.hours') }}</span>
+                                <span class="bq-cart__hours-formula">( {{ $hours }} × {{ number_format($perhour, 0) }} )</span>
+                                <a href="{{ route('trainingdelete', $cart->id) }}" class="bq-cart__rm-train"><i class="icofont-close"></i></a>
+                            </div>
+                            @endif
+                            <p class="bq-cart__item-price">{{ number_format($cart['price'], 0) }} <span>PTS</span></p>
+                        </div>
+                        <a href="{{ route('cart-delete', $cart->id) }}" class="bq-cart__delete" title="Remove"><i class="icofont-trash"></i></a>
+                    </li>
                 @else
-                        <li><p class="welcome-one__text">{{ __('common.no_cart_available') }}</p></li>
-                    @endif
-                
+                    @php
+                        $user_id = auth()->check() ? auth()->id() : session('guest');
+                        $points = App\Models\Cart::where('user_id', $user_id)->where('order_id', null)->pluck('points')->first();
+                    @endphp
+                    <li class="bq-cart__item">
+                        <div class="bq-cart__item-info">
+                            <a href="{{ route('product-detail', $cart->product->slug) }}" class="bq-cart__item-name">{{ $points . ' ' . $cart->product['title'] }}</a>
+                            <p class="bq-cart__item-price">{{ Helper::getCurrencySymbol(session('currency')) }} {{ number_format($cart['price'], session('currency') == 'JPY' ? 0 : 2) }}</p>
+                        </div>
+                        <a href="{{ route('cart-delete', $cart->id) }}" class="bq-cart__delete" title="Remove"><i class="icofont-trash"></i></a>
+                    </li>
+                @endif
+                @endforeach
+            </ul>
+            @else
+            <div class="bq-cart__empty">
+                <i class="icofont-cart-alt"></i>
+                <p>{{ __('common.no_cart_available') }}</p>
+            </div>
+            @endif
+        </div>
+
+        {{-- Footer --}}
+        @if(Helper::cartCount())
+        @php $total_amount = Helper::totalCartPrice(); @endphp
+        <div class="bq-cart__footer">
+            <div class="bq-cart__total-row">
+                <span class="bq-cart__total-label">{{ __('common.total') }}</span>
+                @if(isset($cart->product['id']) && $cart->product['id'] > 6)
+                <span class="bq-cart__total-value">{{ number_format($total_amount, 0) }} PTS</span>
+                @else
+                <span class="bq-cart__total-value">{{ Helper::getCurrencySymbol(session('currency')) }} {{ number_format($total_amount, session('currency') == 'JPY' ? 0 : 2) }}</span>
+                @endif
+            </div>
+            <div class="bq-cart__actions">
+                @if(isset($cart->product['id']) && $cart->product['id'] > 6)
+                <a href="{{ route('gamecart') }}" class="bq-cart__btn bq-cart__btn--primary">{{ __('common.redeem_cart') }}</a>
+                @else
+                <a href="{{ route('cart') }}" class="bq-cart__btn bq-cart__btn--ghost">{{ __('common.view_cart') }}</a>
+                <a href="{{ route('checkout') }}" class="bq-cart__btn bq-cart__btn--primary">{{ __('common.checkout') }}</a>
+                @endif
             </div>
         </div>
+        @endif
+
     </div>
 </div>
 <!-- Offcanvas Overlay -->

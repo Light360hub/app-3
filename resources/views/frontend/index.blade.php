@@ -75,9 +75,19 @@
 <div class="container">
 <h2 class="ehead-wttle">{{ __('common.collection_title') }}</h2>
 <div class="categ-info position-relative">
+  {{-- SVG filter: strips white background from the ninja PNG at render-time --}}
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <filter id="remove-white-bg" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix"
+        values="1 0 0 0 0
+                0 1 0 0 0
+                0 0 1 0 0
+               -3 0 0 0 3"/>
+    </filter>
+  </svg>
   <!-- Dynamic Cyber Ninja Overlay Element -->
   <div id="cyber-ninja" class="cyber-ninja-container">
-     <img src="{{ asset('assets/images/cyber_ninja_avatar.png') }}" class="ninja-image img-fluid" alt="Cyber Ninja">
+     <img src="{{ asset('assets/images/cyber_ninja_avatar.png') }}" class="ninja-image" alt="Cyber Ninja">
      <div class="ninja-shockwave"></div>
   </div>
 <div class="games-grid">
@@ -86,15 +96,14 @@
                     @endphp
                     @foreach($category_lists as $category)
   <div class="game-card categ-descrptn">
-   <a href="<?=url('product-cat'.'/'.$category->slug)?>" class="game-card-link"> 
+   <a href="{{ url('product-cat/' . $category->slug) }}" class="game-card-link"> 
     <div class="game-card-image-wrapper categ-img"> 
         <img src="{{ env('WEBSITE_URL') . $category->photo }}" class="game-card-img" alt="{{ __('common.game_category_alt') }}"> 
         <div class="game-card-overlay"></div>
         <span class="game-card-status-tag">SYSTEM ONLINE</span>
      </div>   
-    <div class="game-card-details tab-qtext">   
-     <h3 class="game-card-title">{{ $category->title }}</h3>   
-     <span class="game-card-action-btn">LAUNCH CONSOLE ➔</span>
+    <div class="game-card-details tab-qtext">
+     <h3 class="game-card-title">{{ $category->title }}</h3>
     </div>
   </a>    
  </div>
@@ -104,197 +113,185 @@
 </div>
 </section>
 
- <section class="popin-up"><div class="container">  <p style="color:#97F312;">{{ __('common.points_disclaimer') }}</p>
-          </div>
-          </section>
+ <section class="popin-up">
+    <div class="popin-scan-line" aria-hidden="true"></div>
+    <div class="container">
+        <div class="popin-inner">
+            <span class="popin-badge" aria-hidden="true">!</span>
+            <p style="color:#97F312;">{{ __('common.points_disclaimer') }}</p>
+        </div>
+    </div>
+</section>
 
  <section class="tf-section tf-about style-2 pt-5 pb-5">
-                <div class="icon" style="">
-                    <svg width="208" height="208" viewBox="0 0 208 208" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g filter="url(#filter0_f_2337_5328)">
-                        <path d="M88.0594 196L88.0594 142.485L50.2119 180.333L27.6674 157.788L65.5149 119.941L12 119.941L12 88.0594L65.5149 88.0594L27.6674 50.2119L50.2119 27.6673L88.0594 65.5148L88.0594 12L119.941 12L119.941 65.5149L157.788 27.6673L180.333 50.2119L142.485 88.0594L196 88.0594L196 119.941L142.485 119.941L180.333 157.788L157.788 180.333L119.941 142.485L119.941 196L88.0594 196Z" fill="url(#paint0_linear_2337_5328)"></path>
-                        </g>
-                        <defs>
-                        <filter id="filter0_f_2337_5328" x="0" y="0" width="208" height="208" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                        <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
-                        <feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_2337_5328"></feGaussianBlur>
-                        </filter>
-                        <linearGradient id="paint0_linear_2337_5328" x1="196" y1="104" x2="12" y2="104" gradientUnits="userSpaceOnUse">
-                        <stop offset="0" stop-color="var(--primary-color35)"></stop>
-                        <stop offset="1" stop-color="var(--primary-color35)" stop-opacity="0"></stop>
-                        </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-               <div class="icon-2">
-                <svg width="302" height="302" viewBox="0 0 302 302" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g filter="url(#filter0_f_2337_5282)">
-                    <path d="M234.678 38.4808L198.329 110.138L274.714 85.1672L289.589 130.668L213.203 155.638L284.86 191.988L263.205 234.677L191.548 198.328L216.518 274.713L171.018 289.588L146.047 213.202L109.698 284.859L67.0084 263.204L103.358 191.547L26.9721 216.517L12.0979 171.017L88.4837 146.046L16.8268 109.697L38.4818 67.0074L110.139 103.357L85.1682 26.9711L130.669 12.0969L155.639 88.4827L191.989 16.8258L234.678 38.4808Z" fill="url(#paint0_linear_2337_5282)"></path>
-                    </g>
-                    <defs>
-                    <filter id="filter0_f_2337_5282" x="0.0976562" y="0.0966797" width="301.49" height="301.491" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
-                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
-                    <feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_2337_5282"></feGaussianBlur>
-                    </filter>
-                    <linearGradient id="paint0_linear_2337_5282" x1="27.6543" y1="88.352" x2="274.032" y2="213.333" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="var(--primary-color35)"></stop>
-                    <stop offset="1" stop-color="var(--primary-color35)" stop-opacity="0"></stop>
-                    </linearGradient>
-                    </defs>
-                    </svg>
-               </div>
-                <div class="container">
-                    <div class="row ">   
-                        <div class="col-xl-6 col-lg-5 col-md-12 ">
-                            <div class="tf-heading style-2 wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
-                                <h2 class="heading">{{ __('common.fuel_gameplay') }}</h2>
-                                  <p>{{ __('common.instant_recharge') }}</p>
-                            </div>
-                        </div> 
-                        <div class="col-xl-6 col-lg-7 col-md-12">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="tf-step  wow fadeInUp" data-wow-delay="0.2s">
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                01
-                                            </div>                                          
-                                        </div>
-                                        <p>{{ __('common.step_choose_amount') }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="tf-step wow fadeInUp" data-wow-delay="0.3s">
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                02
-                                            </div>
-                                         
-                                        </div>
-                                        <p>{{ __('common.step_bonus_applied') }} </p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="tf-step wow fadeInUp" data-wow-delay="0.4s" >
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                03
-                                            </div>                                    
-                                        </div>
-                                        <p> {{ __('common.step_secure_payment') }} </p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="tf-step wow fadeInUp" data-wow-delay="0.5s">
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                04
-                                            </div>                                   
-                                        </div>
-                                        <p> {{ __('common.step_points_received') }} </p>
-                                    </div>
-                                </div>
-                            </div>
+    <div class="container">
+        <div class="row align-items-center">   
+            
+            <!-- Left Chamber: Holographic Control Console Panel -->
+            <div class="col-xl-5 col-lg-5 col-md-12 mb-5 mb-lg-0">
+                <div class="cyber-console-panel">
+                    <!-- Concentric Tech Radar SVG -->
+                    <div class="console-radar-wrapper">
+                        <svg width="220" height="220" viewBox="0 0 220 220" class="console-radar-svg">
+                            <circle cx="110" cy="110" r="100" class="radar-circle-outer" stroke-dasharray="10 30" />
+                            <circle cx="110" cy="110" r="85" class="radar-circle-middle" stroke-dasharray="80 50" />
+                            <circle cx="110" cy="110" r="70" class="radar-circle-inner" stroke-dasharray="5 15" />
+                            <circle cx="110" cy="110" r="50" class="radar-circle-core" />
+                        </svg>
+                    </div>
+                    
+                    <!-- Dynamic Diagnostic Monitor Screen -->
+                    <div class="console-screen-card">
+                        <div class="screen-body">
+                            <h3 class="screen-title" id="hud-title">{{ __('common.fuel_gameplay') }}</h3>
+                            <p class="screen-desc" id="hud-desc">{{ __('common.instant_recharge') }}</p>
                         </div>
-                        
                     </div>
                 </div>
-            </section>
+            </div> 
+
+            <!-- Right Chamber: 4-Node Cybernetic Transmission Pods -->
+            <div class="col-xl-7 col-lg-7 col-md-12">
+                <div class="transmission-nodes-grid">
+                    
+                    <!-- Node 1 -->
+                    <div class="step-node" data-node="1" data-code="NODE_01" data-title="{{ __('common.fuel_gameplay') }}" data-desc="{{ __('common.step_choose_amount') }}">
+                        <div class="node-badge">01</div>
+                        <div class="node-content">
+                            <h4 class="node-title">CHOOSE AMOUNT</h4>
+                            <p class="node-summary">{{ __('common.step_choose_amount') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                    <!-- Node 2 -->
+                    <div class="step-node" data-node="2" data-code="NODE_02" data-title="BONUS PIPELINE" data-desc="{{ __('common.step_bonus_applied') }}">
+                        <div class="node-badge">02</div>
+                        <div class="node-content">
+                            <h4 class="node-title">BONUS APPLIED</h4>
+                            <p class="node-summary">{{ __('common.step_bonus_applied') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                    <!-- Node 3 -->
+                    <div class="step-node" data-node="3" data-code="NODE_03" data-title="PAYMENT ENDPOINT" data-desc="{{ __('common.step_secure_payment') }}">
+                        <div class="node-badge">03</div>
+                        <div class="node-content">
+                            <h4 class="node-title">SECURE GATEWAY</h4>
+                            <p class="node-summary">{{ __('common.step_secure_payment') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                    <!-- Node 4 -->
+                    <div class="step-node" data-node="4" data-code="NODE_04" data-title="CREDITS DISPATCH" data-desc="{{ __('common.step_points_received') }}">
+                        <div class="node-badge">04</div>
+                        <div class="node-content">
+                            <h4 class="node-title">POINTS INJECTED</h4>
+                            <p class="node-summary">{{ __('common.step_points_received') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
    <section class="pricing-section">
         <div class="container">
             <div class="sec-title text-center">
                 <h2>{{ __('common.bonus_tier_title') }}</h2>
             </div>
-            <div class="outer-box cylinder-outer">
-                <div class="cylinder-wrapper">
-                    <div class="cylinder-container" id="pricing-cylinder">
-                        <!-- Pricing Block 1 -->
-                        <div class="pricing-block cylinder-card" style="--card-index: 0;">
-                            <div class="inner-box">
-                                <div class="icon-box">
-                                    <div class="icon-outer"><i class="icofont-paper-plane"></i></div>
-                                </div>
-                                <div class="price-box">
-                                    <div class="title">{{ __('common.bonus_standard') }}</div>
-                                    <h4 class="price">
-                                        {{ session('currency') === 'JPY' ? '¥1 - ¥100,000' : '$1 - $600' }}
-                                    </h4>
-                                </div>
-                                <ul class="features">
-                                    <li class="true">{{ __('common.1x_points') }}</li>                          
-                                </ul>
-                            </div>
-                        </div>
+            <div class="tier-cards-grid">
 
-                        <!-- Pricing Block 2 -->
-                        <div class="pricing-block cylinder-card" style="--card-index: 1;">
-                            <div class="inner-box">
-                                <div class="icon-box">
-                                    <div class="icon-outer"><i class="icofont-diamond"></i></div>
-                                </div>
-                                <div class="price-box">
-                                    <div class="title">{{ __('common.bonus_50_extra') }}</div>
-                                    <h4 class="price">
-                                        {{ session('currency') === 'JPY' ? '¥100,001 - ¥300,000' : '$601 - $2,000' }}
-                                    </h4>
-                                </div>
-                                <ul class="features">
-                                    <li class="true">{{ __('common.1.5x_points') }}</li>                             
-                                </ul>
-                            </div>
+                <!-- Tier I -->
+                <div class="tier-face tier-1">
+                    <div class="tier-inner">
+                        <div class="tier-badge-wrap">
+                            <span class="tier-roman">I</span>
+                            <span class="tier-name">{{ __('common.bonus_standard') }}</span>
                         </div>
-
-                        <!-- Pricing Block 3 -->
-                        <div class="pricing-block cylinder-card" style="--card-index: 2;">
-                            <div class="inner-box">
-                                <div class="icon-box">
-                                    <div class="icon-outer"><i class="icofont-rocket"></i></div>
-                                </div>
-                                <div class="price-box">
-                                    <div class="title">{{ __('common.bonus_100_extra') }}</div>
-                                    <h4 class="price">
-                                        {{ session('currency') === 'JPY' ? '¥300,001 - ¥500,000' : '$2,001 - $3,200' }}
-                                    </h4>
-                                </div>
-                                <ul class="features">
-                                    <li class="true">{{ __('common.2x_points') }}</li>                      
-                                </ul>                       
-                            </div>
+                        <div class="tier-mult-display">
+                            <span class="mult-num">1</span><span class="mult-x">x</span>
                         </div>
-
-                        <!-- Pricing Block 4 -->
-                        <div class="pricing-block cylinder-card" style="--card-index: 3;">
-                            <div class="inner-box">
-                                <div class="icon-box">
-                                    <div class="icon-outer"><i class="icofont-speed-meter"></i></div>
-                                </div>
-                                <div class="price-box">
-                                    <div class="title">{{ __('common.bonus_400_extra') }}</div>
-                                    <h4 class="price">
-                                        {{ session('currency') === 'JPY' ? '¥500,001 and above' : '$3,201 and above' }}
-                                    </h4>
-                                </div>
-                                <ul class="features">
-                                    <li class="true">{{ __('common.5x_points') }}</li>                              
-                                </ul>                       
-                            </div>
+                        <div class="tier-range-label">{{ __('common.1x_points') }}</div>
+                        <div class="tier-price-range">
+                            {{ session('currency') === 'JPY' ? '¥1 – ¥100,000' : '$1 – $600' }}
                         </div>
+                        <div class="tier-power-bar">
+                            <div class="tier-power-fill" data-width="20"></div>
+                        </div>
+                        <div class="tier-power-label">POWER LEVEL ▸ 20%</div>
                     </div>
                 </div>
 
-                <!-- Cylindrical Navigation Dots overlay -->
-                <div class="cylinder-nav mt-4 d-flex justify-content-center align-items-center">
-                    <button class="cylinder-btn prev" id="cylinder-prev"><i class="icofont-rounded-left"></i></button>
-                    <div class="cylinder-dots d-flex mx-3">
-                        <span class="cylinder-dot active" data-index="0"></span>
-                        <span class="cylinder-dot" data-index="1"></span>
-                        <span class="cylinder-dot" data-index="2"></span>
-                        <span class="cylinder-dot" data-index="3"></span>
+                <!-- Tier II -->
+                <div class="tier-face tier-2">
+                    <div class="tier-inner">
+                        <div class="tier-badge-wrap">
+                            <span class="tier-roman">II</span>
+                            <span class="tier-name">{{ __('common.bonus_50_extra') }}</span>
+                        </div>
+                        <div class="tier-mult-display">
+                            <span class="mult-num">1.5</span><span class="mult-x">x</span>
+                        </div>
+                        <div class="tier-range-label">{{ __('common.1.5x_points') }}</div>
+                        <div class="tier-price-range">
+                            {{ session('currency') === 'JPY' ? '¥100,001 – ¥300,000' : '$601 – $2,000' }}
+                        </div>
+                        <div class="tier-power-bar">
+                            <div class="tier-power-fill" data-width="40"></div>
+                        </div>
+                        <div class="tier-power-label">POWER LEVEL ▸ 40%</div>
                     </div>
-                    <button class="cylinder-btn next" id="cylinder-next"><i class="icofont-rounded-right"></i></button>
                 </div>
+
+                <!-- Tier III -->
+                <div class="tier-face tier-3">
+                    <div class="tier-inner">
+                        <div class="tier-badge-wrap">
+                            <span class="tier-roman">III</span>
+                            <span class="tier-name">{{ __('common.bonus_100_extra') }}</span>
+                        </div>
+                        <div class="tier-mult-display">
+                            <span class="mult-num">2</span><span class="mult-x">x</span>
+                        </div>
+                        <div class="tier-range-label">{{ __('common.2x_points') }}</div>
+                        <div class="tier-price-range">
+                            {{ session('currency') === 'JPY' ? '¥300,001 – ¥500,000' : '$2,001 – $3,200' }}
+                        </div>
+                        <div class="tier-power-bar">
+                            <div class="tier-power-fill" data-width="65"></div>
+                        </div>
+                        <div class="tier-power-label">POWER LEVEL ▸ 65%</div>
+                    </div>
+                </div>
+
+                <!-- Tier IV -->
+                <div class="tier-face tier-4">
+                    <span class="tier-best-badge">[ BEST DEAL ]</span>
+                    <div class="tier-inner">
+                        <div class="tier-badge-wrap">
+                            <span class="tier-roman">IV</span>
+                            <span class="tier-name">{{ __('common.bonus_400_extra') }}</span>
+                        </div>
+                        <div class="tier-mult-display">
+                            <span class="mult-num">5</span><span class="mult-x">x</span>
+                        </div>
+                        <div class="tier-range-label">{{ __('common.5x_points') }}</div>
+                        <div class="tier-price-range">
+                            {{ session('currency') === 'JPY' ? '¥500,001+' : '$3,201+' }}
+                        </div>
+                        <div class="tier-power-bar">
+                            <div class="tier-power-fill" data-width="100"></div>
+                        </div>
+                        <div class="tier-power-label">POWER LEVEL ▸ 100%</div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </section>
@@ -442,184 +439,173 @@ $(document).ready(function () {
     });
 
     // ==========================================
-    // CYBER NINJA JUMPING ANIMATIONS
+    // CYBER NINJA — Arc Jump System
     // ==========================================
     const ninja = document.getElementById('cyber-ninja');
     const cards = document.querySelectorAll('.categ-descrptn');
-    
+
     if (cards.length > 0 && ninja) {
         let currentCardIndex = Math.floor(Math.random() * cards.length);
         let autoJumpTimer = null;
-        let landingTimeout = null;
-        
-        function positionNinjaOnCard(card) {
+        let isJumping = false;
+        let idleTimeout = null;
+        let currentPos = { left: 0, top: 0 };
+
+        function getCardPos(card) {
             const container = document.querySelector('.categ-info');
-            const containerRect = container.getBoundingClientRect();
-            const cardRect = card.getBoundingClientRect();
-            
-            const left = cardRect.left - containerRect.left + (cardRect.width / 2) - 25; 
-            const top = cardRect.top - containerRect.top - 46; 
-            
-            return { left, top };
+            const cRect = container.getBoundingClientRect();
+            const kRect = card.getBoundingClientRect();
+            return {
+                left: kRect.left - cRect.left + kRect.width / 2 - 40,
+                top:  kRect.top  - cRect.top  - 76
+            };
         }
-        
-        // Initial placement
-        const initialCard = cards[currentCardIndex];
-        const pos = positionNinjaOnCard(initialCard);
-        ninja.style.left = pos.left + 'px';
-        ninja.style.top = pos.top + 'px';
-        
-        setTimeout(() => {
-            ninja.classList.add('active');
-            ninja.classList.add('landed');
-        }, 150);
-        
-        function jumpToCard(targetCard, index) {
-            if (index === currentCardIndex) return;
-            
-            currentCardIndex = index;
-            const targetPos = positionNinjaOnCard(targetCard);
-            
+
+        function setCardGlow(card) {
+            cards.forEach(c => c.classList.remove('ninja-active-card'));
+            if (card) card.classList.add('ninja-active-card');
+        }
+
+        function goIdle() {
             ninja.classList.remove('landed');
+            ninja.classList.add('idle');
+        }
+
+        function animateArc(startPos, endPos, onDone) {
+            const DURATION = 820;
+            const dx = endPos.left - startPos.left;
+            const dy = endPos.top  - startPos.top;
+            const arcH = Math.max(55, Math.abs(dx) * 0.38);
+            const t0 = performance.now();
+
+            ninja.classList.remove('idle', 'landed');
             ninja.classList.add('mid-air');
-            
-            ninja.style.left = targetPos.left + 'px';
-            ninja.style.top = targetPos.top + 'px';
-            
-            if (landingTimeout) clearTimeout(landingTimeout);
-            
-            landingTimeout = setTimeout(() => {
-                ninja.classList.remove('mid-air');
-                ninja.classList.add('landed');
-            }, 1200); 
-        }
-        
-        function jumpToNextCard() {
-            let nextIndex = Math.floor(Math.random() * cards.length);
-            while (nextIndex === currentCardIndex && cards.length > 1) {
-                nextIndex = Math.floor(Math.random() * cards.length);
+
+            function step(now) {
+                const raw = Math.min((now - t0) / DURATION, 1);
+                // cubic ease-in-out
+                const p = raw < 0.5
+                    ? 4 * raw * raw * raw
+                    : 1 - Math.pow(-2 * raw + 2, 3) / 2;
+
+                const left = startPos.left + dx * p;
+                const top  = startPos.top  + dy * p - arcH * Math.sin(raw * Math.PI);
+
+                ninja.style.left = left + 'px';
+                ninja.style.top  = top  + 'px';
+
+                if (raw < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    ninja.style.left = endPos.left + 'px';
+                    ninja.style.top  = endPos.top  + 'px';
+                    currentPos = { ...endPos };
+                    ninja.classList.remove('mid-air');
+                    ninja.classList.add('landed');
+                    if (idleTimeout) clearTimeout(idleTimeout);
+                    idleTimeout = setTimeout(goIdle, 440);
+                    onDone();
+                }
             }
-            jumpToCard(cards[nextIndex], nextIndex);
+            requestAnimationFrame(step);
         }
-        
-        // Start automatic jumps
-        autoJumpTimer = setInterval(jumpToNextCard, 5500);
-        
-        // Hover listeners for instant reactive jumping
+
+        function jumpToCard(targetCard, index) {
+            if (index === currentCardIndex || isJumping) return;
+            isJumping = true;
+            setCardGlow(null);
+            const start = { ...currentPos };
+            const end   = getCardPos(targetCard);
+
+            animateArc(start, end, () => {
+                currentCardIndex = index;
+                isJumping = false;
+                setCardGlow(targetCard);
+            });
+        }
+
+        function jumpToNext() {
+            if (isJumping) return;
+            let next = Math.floor(Math.random() * cards.length);
+            let tries = 0;
+            while (next === currentCardIndex && cards.length > 1 && tries++ < 10) {
+                next = Math.floor(Math.random() * cards.length);
+            }
+            jumpToCard(cards[next], next);
+        }
+
+        // Initial placement
+        currentPos = getCardPos(cards[currentCardIndex]);
+        ninja.style.left = currentPos.left + 'px';
+        ninja.style.top  = currentPos.top  + 'px';
+        setTimeout(() => {
+            ninja.classList.add('active', 'landed');
+            setCardGlow(cards[currentCardIndex]);
+            idleTimeout = setTimeout(goIdle, 440);
+        }, 220);
+
+        autoJumpTimer = setInterval(jumpToNext, 4800);
+
         cards.forEach((card, idx) => {
             card.addEventListener('mouseenter', () => {
-                if (autoJumpTimer) {
-                    clearInterval(autoJumpTimer);
-                    autoJumpTimer = null;
-                }
+                if (autoJumpTimer) { clearInterval(autoJumpTimer); autoJumpTimer = null; }
                 jumpToCard(card, idx);
             });
-            
             card.addEventListener('mouseleave', () => {
-                if (!autoJumpTimer) {
-                    autoJumpTimer = setInterval(jumpToNextCard, 5500);
-                }
+                if (!autoJumpTimer) autoJumpTimer = setInterval(jumpToNext, 4800);
             });
         });
-        
+
         window.addEventListener('resize', () => {
-            const activeCard = cards[currentCardIndex];
-            const pos = positionNinjaOnCard(activeCard);
-            ninja.style.left = pos.left + 'px';
-            ninja.style.top = pos.top + 'px';
+            if (!isJumping) {
+                currentPos = getCardPos(cards[currentCardIndex]);
+                ninja.style.left = currentPos.left + 'px';
+                ninja.style.top  = currentPos.top  + 'px';
+            }
         });
     }
 
     // ==========================================
-    // 3D PRICING CYLINDER ROTATION CONTROLLER
+    // CYBERNETIC STEPS HUD CROSSFADE UPDATES
     // ==========================================
-    const cylinder = document.getElementById('pricing-cylinder');
-    const cylinderCards = document.querySelectorAll('.cylinder-card');
-    const cylinderDots = document.querySelectorAll('.cylinder-dot');
-    const prevBtn = document.getElementById('cylinder-prev');
-    const nextBtn = document.getElementById('cylinder-next');
-    
-    if (cylinder && cylinderCards.length > 0) {
-        let activeIndex = 0;
-        let isTransitioning = false;
-        
-        function rotateCylinder(index) {
-            if (isTransitioning) return;
-            isTransitioning = true;
-            
-            activeIndex = (index + 4) % 4; // safe indexes wrap
-            const angle = -activeIndex * 90;
-            cylinder.style.transform = `rotateY(${angle}deg)`;
-            
-            // Set classes to toggle depth scaling and clickable front card
-            cylinderCards.forEach((card, i) => {
-                if (i === activeIndex) {
-                    card.classList.add('front-active');
-                } else {
-                    card.classList.remove('front-active');
+    const stepNodes = document.querySelectorAll('.step-node');
+    const hudTitle = document.getElementById('hud-title');
+    const hudDesc = document.getElementById('hud-desc');
+
+    const defaultTitle = "{{ __('common.fuel_gameplay') }}";
+    const defaultDesc = "{{ __('common.instant_recharge') }}";
+
+    if (stepNodes.length > 0 && hudTitle) {
+        stepNodes.forEach((node) => {
+            node.addEventListener('mouseenter', () => {
+                const monitor = document.querySelector('.console-screen-card');
+                if (monitor) {
+                    monitor.classList.add('glitch-active');
+                    setTimeout(() => monitor.classList.remove('glitch-active'), 300);
                 }
+                hudTitle.textContent = node.getAttribute('data-title');
+                hudDesc.textContent = node.getAttribute('data-desc');
             });
-            
-            // Toggle active dot indicators
-            cylinderDots.forEach((dot, i) => {
-                if (i === activeIndex) {
-                    dot.classList.add('active');
-                } else {
-                    dot.classList.remove('active');
-                }
-            });
-            
-            setTimeout(() => {
-                isTransitioning = false;
-            }, 800); // matches the 0.8s CSS transition duration
-        }
-        
-        // Initial call to set active pricing cards
-        rotateCylinder(0);
-        
-        // Scroll reveal dynamic cylinder rotator!
-        $(window).on('scroll', function() {
-            if ($(window).width() <= 768) return; // disable cylindrical scroll on mobile flat lists
-            
-            const sec = $('.pricing-section');
-            if (sec.length === 0) return;
-            
-            const scrollTop = $(window).scrollTop();
-            const secTop = sec.offset().top;
-            const secHeight = sec.outerHeight();
-            const windowHeight = $(window).height();
-            
-            // Detect when pricing is inside scroll scope
-            if (scrollTop + windowHeight > secTop + 100 && scrollTop < secTop + secHeight - 100) {
-                const scrollInside = scrollTop + windowHeight / 2 - secTop;
-                const ratio = Math.max(0, Math.min(1, scrollInside / secHeight));
-                
-                // Map ratio (0 to 1) into indices 0, 1, 2, 3
-                const targetIndex = Math.min(3, Math.floor(ratio * 4));
-                if (targetIndex !== activeIndex) {
-                    rotateCylinder(targetIndex);
-                }
-            }
-        });
-        
-        // Buttons triggers
-        if (prevBtn) {
-            prevBtn.addEventListener('click', () => {
-                rotateCylinder(activeIndex - 1);
-            });
-        }
-        if (nextBtn) {
-            nextBtn.addEventListener('click', () => {
-                rotateCylinder(activeIndex + 1);
-            });
-        }
-        
-        // Dot triggers
-        cylinderDots.forEach((dot, idx) => {
-            dot.addEventListener('click', () => {
-                rotateCylinder(idx);
+            node.addEventListener('mouseleave', () => {
+                hudTitle.textContent = defaultTitle;
+                hudDesc.textContent = defaultDesc;
             });
         });
+    }
+
+    // Power bar animate on entry
+    const tierFills = document.querySelectorAll('.tier-power-fill');
+    const tierSection = document.querySelector('.pricing-section');
+    if (tierFills.length > 0 && tierSection) {
+        let tierAnimated = false;
+        new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting && !tierAnimated) {
+                    tierAnimated = true;
+                    tierFills.forEach(f => { f.style.width = f.getAttribute('data-width') + '%'; });
+                }
+            });
+        }, { threshold: 0.2 }).observe(tierSection);
     }
 
 });

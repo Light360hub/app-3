@@ -22,6 +22,7 @@
 	<link rel="stylesheet" href="{{ url('assets/css/style3.min.css') }}">
 	<link rel="stylesheet" href="{{ asset('assets/css/futuristic-header.css') }}">
     <link href='https://fonts.googleapis.com/css?family=Poppins' rel='stylesheet'>
+    @stack('styles')
     <!-- Open Graph / Facebook Meta Tags -->
  <meta property="og:title" content="Bolt Q – High-Speed Gaming Boost & Skill Training">
  <meta property="og:description" content="Turbocharge your gameplay with Bolt Q’s expert gaming solutions.">

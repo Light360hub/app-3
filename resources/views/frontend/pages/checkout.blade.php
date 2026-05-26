@@ -3,26 +3,20 @@
 @section('title','Checkout page')
 
 @section('main-content')
-<style>
-    .error {color:red !important;}
-    #delivery-error::before,
-    #privacy-error::before,
-#terms-error::before,
-#refund-error::before
-    {
-        display:none;
-    }
-</style>
-        
         <form name="frmCheckout" id="frmCheckout" class="form" method="POST" action="{{route('cart.order')}}">
     @csrf
-    <section class="pageheader-section">
-        <div class="container">
-            <div class="section-wrapper text-center text-uppercase">
-                <h2 class="pageheader-title">{{ __('common.checkout') }}</h2>
+    <section class="pageheader-section co-pageheader co-pageheader--video">
+        <video class="bq-ph-video" autoplay muted loop playsinline preload="auto">
+            <source src="{{ asset('assets/images/125392-733383543_medium.mp4') }}" type="video/mp4">
+        </video>
+        <div class="bq-ph-overlay"></div>
+        <div class="container bq-ph-content">
+            <div class="section-wrapper text-center">
+                <h2 class="co-ph-title">CHECK<em>_OUT</em></h2>
+                <p class="co-ph-sub">SECURE PAYMENT GATEWAY</p>
                 <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb justify-content-center mb-0">
-                        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }} <span class="ficon"> /  </span> </a></li>
+                    <ol class="breadcrumb justify-content-center mb-0 co-ph-breadcrumb">
+                        <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }}</a></li>
                         <li class="breadcrumb-item active" aria-current="page">{{ __('common.checkout') }}</li>
                     </ol>
                 </nav>
@@ -30,12 +24,12 @@
         </div>
     </section>
     
-    <div class="checkout-detail">
+    <div class="checkout-detail co-area">
         <div class="container">
             <div class="row">
                 <div class="col-xl-7 col-lg-7 col-12">
-                     <h3 class="heading-info mt-4 mb-4">{{ __('common.billing_details') }}</h3>
-                    <div class="bill-detail custom-wbackg">                       
+                    <h3 class="co-section-heading mt-4 mb-4">{{ __('common.billing_details') }}</h3>
+                    <div class="bill-detail co-glass-card">                       
                         <div class="row m-0">
                             <div class="col-md-6 col-12 p-2 ps-0">                               
                                 <input type="text" name="first_name" id="first_name" class="form-control" placeholder="{{ __('common.first_name') }}" value="{{ auth()->user()->first_name ?? '' }}">
@@ -359,8 +353,8 @@
 					
 					
 					</div>
-                      <h3 class="mt-4 heading-info mb-4">{{ __('common.card_details') }}</h3>
-                    <div class="card-detail custom-wbackg">                      
+                    <h3 class="co-section-heading mt-4 mb-4">{{ __('common.card_details') }}</h3>
+                    <div class="card-detail co-glass-card">                      
                         <div class="mb-3">
                             <label>{{ __('common.card_holder_name') }}*</label>
                             <input type="text" name="name" id="name_on_card" class="form-control" placeholder="{{ __('common.card_holder_name') }}">
@@ -389,7 +383,7 @@
                             </div>
                         </div>
                         
-                        <h4 class="heading-info mb-4">{{ __('common.additional_information') }} </h4>
+                        <h4 class="co-section-heading mb-4" style="font-size:1rem !important;">{{ __('common.additional_information') }}</h4>
                         <div class="mb-3">
                             <label>{{ __('common.order_information') }}</label>
                             <textarea class="form-control" name="order_notes" placeholder="{{ __('common.add_comments_order') }}"></textarea>
@@ -398,8 +392,8 @@
                 </div>
                 
                 <div class="col-xl-5 col-lg-5 col-12">
-                    <div class="order-detail">
-                        <h3 class="heading-info mb-4">{{ __('common.your_order') }}</h3>
+                    <div class="order-detail co-order-card">
+                        <h3 class="co-section-heading mb-4">{{ __('common.your_order') }}</h3>
                         <table class="table w-100">
                             <tr>
                                 <th>{{ __('common.product') }}</th>
@@ -499,7 +493,7 @@ $points = App\Models\Cart::where('user_id', $user_id)->where('order_id',null)->p
                         <img src="{{ asset('assets/img/payment/payment.png') }}" alt="Payment Cards" class="mt-3 mb-3">
                     </div>
                     
-                    <button type="submit" class="default-button colorbtn2 mt-4 float-end">
+                    <button type="submit" class="co-submit-btn mt-4 float-end">
                         {{ __('common.place_order') }}
                     </button>
                 </div>
@@ -514,7 +508,367 @@ $points = App\Models\Cart::where('user_id', $user_id)->where('order_id',null)->p
 
 @endsection
 @push('styles')
+<style>
+/* ── Validation error colour (preserved) ── */
+.error { color: #ec4899 !important; font-family: 'Outfit', sans-serif !important; font-size: 12px !important; }
+#delivery-error::before,
+#privacy-error::before,
+#terms-error::before,
+#refund-error::before { display: none; }
 
+/* ── Page header ── */
+.co-pageheader {
+    position: relative !important;
+    overflow: hidden !important;
+    padding: 80px 0 60px !important;
+    background-image: none !important;
+}
+.co-pageheader--video { background: #000 !important; }
+.co-ph-title {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 3.2rem !important;
+    font-weight: 900 !important;
+    color: #fff !important;
+    letter-spacing: 4px !important;
+    text-transform: uppercase !important;
+    margin: 0 0 10px !important;
+    line-height: 1.1 !important;
+    text-shadow: 0 0 40px rgba(139,92,246,.5), 0 0 80px rgba(139,92,246,.2) !important;
+}
+.co-ph-title em {
+    font-style: normal !important;
+    color: var(--aurora-cyan) !important;
+    text-shadow: 0 0 20px rgba(0,242,254,.8) !important;
+}
+.co-ph-sub {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 3.5px !important;
+    color: rgba(226,232,240,.38) !important;
+    text-transform: uppercase !important;
+    margin: 0 0 22px !important;
+}
+.co-ph-breadcrumb {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+    list-style: none !important;
+    padding: 0 !important;
+}
+.co-ph-breadcrumb .breadcrumb-item a {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1px !important;
+    color: rgba(148,163,184,.6) !important;
+    text-decoration: none !important;
+    text-transform: uppercase !important;
+    transition: color .2s !important;
+}
+.co-ph-breadcrumb .breadcrumb-item a:hover { color: var(--aurora-cyan) !important; }
+.co-ph-breadcrumb .breadcrumb-item.active {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1px !important;
+    color: var(--aurora-cyan) !important;
+    text-transform: uppercase !important;
+}
+.co-ph-breadcrumb .breadcrumb-item + .breadcrumb-item::before {
+    color: rgba(139,92,246,.5) !important;
+    content: "›" !important;
+}
+
+/* ── Page body ── */
+.co-area {
+    background: var(--cosmic-bg-dark) !important;
+    padding-top: 60px !important;
+    padding-bottom: 80px !important;
+}
+
+/* ── Section headings ── */
+.co-section-heading {
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 1.1rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 2px !important;
+    text-transform: uppercase !important;
+    color: rgba(226,232,240,.9) !important;
+    padding-left: 12px !important;
+    border-left: 3px solid var(--aurora-purple) !important;
+    line-height: 1.3 !important;
+}
+
+/* ── Glass card (billing + card details) ── */
+.co-glass-card {
+    position: relative !important;
+    background: rgba(13,9,26,0.88) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(139,92,246,.3) !important;
+    border-radius: 16px !important;
+    padding: 28px 28px 24px !important;
+    overflow: hidden !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,.6),
+                inset 0 1px 0 rgba(255,255,255,.05),
+                0 0 40px rgba(139,92,246,.08) !important;
+    margin-bottom: 8px !important;
+}
+.co-glass-card::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-image:
+        linear-gradient(rgba(255,255,255,.014) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.014) 1px, transparent 1px) !important;
+    background-size: 22px 22px !important;
+    pointer-events: none !important;
+    z-index: 0 !important;
+}
+.co-glass-card > * { position: relative !important; z-index: 1 !important; }
+
+/* ── Form inputs inside glass card ── */
+.co-glass-card .form-control,
+.co-area .form-control {
+    display: block !important;
+    width: 100% !important;
+    background: rgba(4,2,10,0.9) !important;
+    border: 1px solid rgba(139,92,246,.35) !important;
+    border-radius: 8px !important;
+    padding: 13px 16px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 14px !important;
+    color: #e2e8f0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    transition: border-color .3s, box-shadow .3s !important;
+    box-sizing: border-box !important;
+    height: auto !important;
+    line-height: normal !important;
+}
+.co-glass-card .form-control:focus,
+.co-area .form-control:focus {
+    border-color: rgba(0,242,254,.65) !important;
+    box-shadow: 0 0 0 3px rgba(0,242,254,.1),
+                inset 0 0 12px rgba(0,242,254,.04) !important;
+    background: rgba(4,2,10,.96) !important;
+}
+.co-glass-card .form-control::placeholder,
+.co-area .form-control::placeholder { color: rgba(148,163,184,.38) !important; }
+
+/* ── Textarea ── */
+.co-glass-card textarea.form-control { resize: vertical !important; min-height: 90px !important; }
+
+/* ── Country select ── */
+.co-glass-card .form-select,
+.co-area .form-select {
+    background: rgba(4,2,10,0.9) !important;
+    border: 1px solid rgba(139,92,246,.35) !important;
+    border-radius: 8px !important;
+    padding: 13px 16px !important;
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 14px !important;
+    color: #e2e8f0 !important;
+    outline: none !important;
+    box-shadow: none !important;
+    height: auto !important;
+    width: 100% !important;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+}
+.co-glass-card .form-select:focus,
+.co-area .form-select:focus {
+    border-color: rgba(0,242,254,.65) !important;
+    box-shadow: 0 0 0 3px rgba(0,242,254,.1) !important;
+    background: rgba(4,2,10,.96) !important;
+}
+.co-glass-card .form-select option { background: #0d0918 !important; color: #e2e8f0 !important; }
+.custom-select-wrapper { position: relative !important; }
+.custom-select-wrapper .dropdown-icon {
+    position: absolute !important;
+    right: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    color: rgba(139,92,246,.7) !important;
+    pointer-events: none !important;
+    font-size: 14px !important;
+}
+
+/* ── Inline labels inside card section ── */
+.co-glass-card label {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 1px !important;
+    color: rgba(226,232,240,.75) !important;
+    text-transform: uppercase !important;
+    margin-bottom: 7px !important;
+    display: block !important;
+}
+
+/* ── Expiry row divider ── */
+.bnicon {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 20px !important;
+    color: rgba(139,92,246,.6) !important;
+    padding: 0 10px !important;
+    line-height: 46px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ── Order summary card ── */
+.co-order-card {
+    position: relative !important;
+    background: rgba(13,9,26,0.88) !important;
+    backdrop-filter: blur(24px) saturate(180%) !important;
+    -webkit-backdrop-filter: blur(24px) saturate(180%) !important;
+    border: 1px solid rgba(139,92,246,.28) !important;
+    border-radius: 16px !important;
+    padding: 28px !important;
+    box-shadow: 0 20px 40px rgba(0,0,0,.5),
+                inset 0 1px 0 rgba(255,255,255,.05) !important;
+}
+.co-order-card::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background-image:
+        linear-gradient(rgba(255,255,255,.014) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.014) 1px, transparent 1px) !important;
+    background-size: 22px 22px !important;
+    pointer-events: none !important;
+    border-radius: 16px !important;
+}
+
+/* ── Order table ── */
+.co-order-card .table {
+    border-collapse: collapse !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+.co-order-card .table th {
+    font-family: 'Rajdhani', sans-serif !important;
+    font-size: 12px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    color: rgba(139,92,246,.9) !important;
+    padding: 10px 12px !important;
+    border-bottom: 1px solid rgba(139,92,246,.25) !important;
+    background: transparent !important;
+}
+.co-order-card .table td {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 14px !important;
+    color: rgba(226,232,240,.75) !important;
+    padding: 10px 12px !important;
+    border-bottom: 1px solid rgba(139,92,246,.1) !important;
+    background: transparent !important;
+    vertical-align: middle !important;
+}
+.co-order-card .table tr:last-child th,
+.co-order-card .table tr:last-child td {
+    border-bottom: none !important;
+    color: var(--aurora-cyan) !important;
+    font-weight: 600 !important;
+}
+
+/* ── Policy checkboxes ── */
+.condtn-info {
+    padding: 20px 0 !important;
+}
+.condtn-info .form-check {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 10px !important;
+    padding-left: 0 !important;
+    margin-bottom: 10px !important;
+}
+.condtn-info .form-check-input {
+    width: 16px !important;
+    height: 16px !important;
+    min-width: 16px !important;
+    background: rgba(4,2,10,.9) !important;
+    border: 1px solid rgba(139,92,246,.45) !important;
+    border-radius: 4px !important;
+    margin: 2px 0 0 0 !important;
+    cursor: pointer !important;
+    accent-color: var(--aurora-purple) !important;
+    flex-shrink: 0 !important;
+}
+.condtn-info .form-check-label,
+.condtn-info label {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 13px !important;
+    color: rgba(148,163,184,.7) !important;
+    line-height: 1.5 !important;
+    text-transform: none !important;
+    letter-spacing: 0 !important;
+    font-weight: 400 !important;
+    margin: 0 !important;
+    display: inline !important;
+}
+.condtn-info label a {
+    color: var(--aurora-cyan) !important;
+    text-decoration: none !important;
+    font-weight: 500 !important;
+}
+.condtn-info label a:hover { color: #fff !important; text-decoration: underline !important; }
+
+/* ── Captcha row ── */
+.condtn-info .form-group.row {
+    display: flex !important;
+    align-items: center !important;
+    margin: 16px 0 !important;
+    gap: 12px !important;
+}
+.condtn-info .form-group.row .col-md-8 { flex: 1 !important; padding: 0 !important; }
+.condtn-info .form-group.row .col-md-4 { flex-shrink: 0 !important; padding: 0 !important; }
+
+/* ── DBA / payment images ── */
+.condtn-info p {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 13px !important;
+    color: rgba(148,163,184,.55) !important;
+    margin-bottom: 8px !important;
+}
+.dba-img1 { filter: grayscale(60%) !important; opacity: .7 !important; }
+
+/* ── Submit button ── */
+.co-submit-btn {
+    display: inline-block !important;
+    padding: 15px 42px !important;
+    border: none !important;
+    border-radius: 4px !important;
+    background: linear-gradient(135deg, var(--aurora-purple) 0%, var(--aurora-pink) 100%) !important;
+    color: #fff !important;
+    font-family: 'Orbitron', sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    letter-spacing: 1.5px !important;
+    text-transform: uppercase !important;
+    cursor: pointer !important;
+    box-shadow: 0 0 20px rgba(139,92,246,.45) !important;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+    text-align: center !important;
+    line-height: normal !important;
+    height: auto !important;
+}
+.co-submit-btn:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+    box-shadow: 0 0 30px rgba(236,72,153,.65) !important;
+    background: linear-gradient(135deg, var(--aurora-cyan) 0%, var(--aurora-purple) 100%) !important;
+}
+
+@media (max-width: 768px) {
+    .co-ph-title { font-size: 2rem !important; }
+    .co-pageheader { padding: 55px 0 40px !important; }
+    .co-glass-card { padding: 20px 16px !important; }
+    .co-order-card { padding: 20px 16px !important; }
+}
+</style>
 @endpush
 @push('scripts')
 	<script src="{{asset('assets/js/jquery.payment.min.js')}}"></script>

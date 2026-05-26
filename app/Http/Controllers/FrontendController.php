@@ -408,31 +408,17 @@ if(session('app_locale') == 'ja')
         //$productData = Product::where('cat_id', $categoryID->id)->orderBy('id', 'DESC')->get();
 
         $products = Category::getProductByCat($request->slug);
-        //return $products;
-        $i = 0;
-        foreach($products->products as $product) {
-            $currency = session("currency", "USD");
-            //print "<br>".$product["title"]."_".$product["price"]."_".$product["price_jp"];
 
-            /*if($currency == "JPY") {
-                $products->products[$i]["price"] = $products->products[$i]["price_jp"];
-            }
-            else if($currency == "HKD") {
-                $products->products[$i]["price"] = $products->products[$i]["price_hk"];
-            }*/
-            $i = $i + 1;
+        if (!$products) {
+            abort(404);
         }
 
-        // return $request->slug;
         $recent_products=Product::where('status','active')->orderBy('id','DESC')->limit(3)->get();
 
-        if(request()->is('e-shop.loc/product-grids')) {
-            //return view('frontend.pages.product-grids')->with('products',$products->products)->with('recent_products',$recent_products);
-        }
-        else{
-            //return $products->products;
-            return view('frontend.pages.product-lists')->with('products',$products->products)->with('recent_products',$recent_products);
-        }
+        return view('frontend.pages.product-lists')
+            ->with('products', $products->products)
+            ->with('category', $category)
+            ->with('recent_products', $recent_products);
 
     }
     public function productSubCat(Request $request){

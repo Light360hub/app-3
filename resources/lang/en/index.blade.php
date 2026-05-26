@@ -96,13 +96,18 @@
 <div class="container">
 <h2 class="ehead-wttle">{{ __('common.collection_title') }}</h2>
 <div class="categ-info position-relative">
+  <!-- Dynamic Cyber Ninja Overlay Element -->
+  <div id="cyber-ninja" class="cyber-ninja-container">
+     <img src="{{ asset('assets/images/cyber_ninja_avatar.png') }}" class="ninja-image img-fluid" alt="Cyber Ninja">
+     <div class="ninja-shockwave"></div>
+  </div>
 <div class="games-grid">
 @php
                         $category_lists = Helper::productCategoryList('all')->sortBy('id')->take(10);
                     @endphp
                     @foreach($category_lists as $category)
   <div class="game-card categ-descrptn">
-   <a href="<?=url('product-cat'.'/'.$category->slug)?>" class="game-card-link"> 
+   <a href="{{ url('product-cat/' . $category->slug) }}" class="game-card-link"> 
     <div class="game-card-image-wrapper categ-img"> 
         <img src="{{ env('WEBSITE_URL') . $category->photo }}" class="game-card-img" alt="{{ __('common.game_category_alt') }}"> 
         <div class="game-card-overlay"></div>
@@ -481,100 +486,94 @@
 
 </div>-->
 
- <section class="tf-section tf-about style-2">
-                <div class="icon" style="">
-                    <svg width="208" height="208" viewBox="0 0 208 208" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <g filter="url(#filter0_f_2337_5328)">
-                        <path d="M88.0594 196L88.0594 142.485L50.2119 180.333L27.6674 157.788L65.5149 119.941L12 119.941L12 88.0594L65.5149 88.0594L27.6674 50.2119L50.2119 27.6673L88.0594 65.5148L88.0594 12L119.941 12L119.941 65.5149L157.788 27.6673L180.333 50.2119L142.485 88.0594L196 88.0594L196 119.941L142.485 119.941L180.333 157.788L157.788 180.333L119.941 142.485L119.941 196L88.0594 196Z" fill="url(#paint0_linear_2337_5328)"></path>
-                        </g>
-                        <defs>
-                        <filter id="filter0_f_2337_5328" x="0" y="0" width="208" height="208" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                        <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
-                        <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
-                        <feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_2337_5328"></feGaussianBlur>
-                        </filter>
-                        <linearGradient id="paint0_linear_2337_5328" x1="196" y1="104" x2="12" y2="104" gradientUnits="userSpaceOnUse">
-                        <stop offset="0" stop-color="var(--primary-color35)"></stop>
-                        <stop offset="1" stop-color="var(--primary-color35)" stop-opacity="0"></stop>
-                        </linearGradient>
-                        </defs>
-                    </svg>
-                </div>
-               <div class="icon-2">
-                <svg width="302" height="302" viewBox="0 0 302 302" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <g filter="url(#filter0_f_2337_5282)">
-                    <path d="M234.678 38.4808L198.329 110.138L274.714 85.1672L289.589 130.668L213.203 155.638L284.86 191.988L263.205 234.677L191.548 198.328L216.518 274.713L171.018 289.588L146.047 213.202L109.698 284.859L67.0084 263.204L103.358 191.547L26.9721 216.517L12.0979 171.017L88.4837 146.046L16.8268 109.697L38.4818 67.0074L110.139 103.357L85.1682 26.9711L130.669 12.0969L155.639 88.4827L191.989 16.8258L234.678 38.4808Z" fill="url(#paint0_linear_2337_5282)"></path>
-                    </g>
-                    <defs>
-                    <filter id="filter0_f_2337_5282" x="0.0976562" y="0.0966797" width="301.49" height="301.491" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
-                    <feFlood flood-opacity="0" result="BackgroundImageFix"></feFlood>
-                    <feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"></feBlend>
-                    <feGaussianBlur stdDeviation="6" result="effect1_foregroundBlur_2337_5282"></feGaussianBlur>
-                    </filter>
-                    <linearGradient id="paint0_linear_2337_5282" x1="27.6543" y1="88.352" x2="274.032" y2="213.333" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="var(--primary-color35)"></stop>
-                    <stop offset="1" stop-color="var(--primary-color35)" stop-opacity="0"></stop>
-                    </linearGradient>
-                    </defs>
-                    </svg>
-               </div>
-                <div class="container">
-                    <div class="row ">   
-                        <div class="col-xl-6 col-lg-5 col-md-12 ">
-                            <div class="tf-heading style-2 wow fadeInUp" style="visibility: visible; animation-name: fadeInUp;">
-                                <h2 class="heading">{{ __('common.fuel_gameplay') }}</h2>
-                                  <p>{{ __('common.instant_recharge') }}</p>
-                            </div>
-                        </div> 
-                        <div class="col-xl-6 col-lg-7 col-md-12">
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <div class="tf-step  wow fadeInUp" data-wow-delay="0.2s">
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                01
-                                            </div>                                          
-                                        </div>
-                                        <p>{{ __('common.step_choose_amount') }}</p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="tf-step wow fadeInUp" data-wow-delay="0.3s">
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                02
-                                            </div>
-                                         
-                                        </div>
-                                        <p>{{ __('common.step_bonus_applied') }} </p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="tf-step wow fadeInUp" data-wow-delay="0.4s" >
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                03
-                                            </div>                                    
-                                        </div>
-                                        <p> {{ __('common.step_secure_payment') }} </p>
-                                    </div>
-                                </div>
-                                <div class="col-md-6">
-                                    <div class="tf-step wow fadeInUp" data-wow-delay="0.5s">
-                                        <div class="step-title">
-                                            <div class="sub-number">
-                                                04
-                                            </div>                                   
-                                        </div>
-                                        <p> {{ __('common.step_points_received') }} </p>
-                                    </div>
-                                </div>
+ <section class="tf-section tf-about style-2 pt-5 pb-5">
+    <div class="container">
+        <div class="row align-items-center">   
+            
+            <!-- Left Chamber: Holographic Control Console Panel -->
+            <div class="col-xl-5 col-lg-5 col-md-12 mb-5 mb-lg-0">
+                <div class="cyber-console-panel">
+                    <!-- Concentric Tech Radar SVG -->
+                    <div class="console-radar-wrapper">
+                        <svg width="220" height="220" viewBox="0 0 220 220" class="console-radar-svg">
+                            <circle cx="110" cy="110" r="100" class="radar-circle-outer" stroke-dasharray="10 30" />
+                            <circle cx="110" cy="110" r="85" class="radar-circle-middle" stroke-dasharray="80 50" />
+                            <circle cx="110" cy="110" r="70" class="radar-circle-inner" stroke-dasharray="5 15" />
+                            <circle cx="110" cy="110" r="50" class="radar-circle-core" />
+                        </svg>
+                    </div>
+                    
+                    <!-- Dynamic Diagnostic Monitor Screen -->
+                    <div class="console-screen-card">
+                        <div class="screen-header">
+                            <span class="screen-tag">[ SYSTEM_MONITOR_HUD ]</span>
+                            <span class="screen-node-code" id="hud-node-code">NODE_00</span>
+                        </div>
+                        <div class="screen-body">
+                            <h3 class="screen-title" id="hud-title">{{ __('common.fuel_gameplay') }}</h3>
+                            <p class="screen-desc" id="hud-desc">{{ __('common.instant_recharge') }}</p>
+                        </div>
+                        <div class="screen-footer">
+                            <div class="status-grid">
+                                <span>MATRIX: OK</span>
+                                <span>SYNC: ACTIVE</span>
+                                <span>POWER: 100%</span>
                             </div>
                         </div>
-                        
                     </div>
                 </div>
-            </section>
+            </div> 
+
+            <!-- Right Chamber: 4-Node Cybernetic Transmission Pods -->
+            <div class="col-xl-7 col-lg-7 col-md-12">
+                <div class="transmission-nodes-grid">
+                    
+                    <!-- Node 1 -->
+                    <div class="step-node" data-node="1" data-code="NODE_01" data-title="{{ __('common.fuel_gameplay') }}" data-desc="{{ __('common.step_choose_amount') }}">
+                        <div class="node-badge">01</div>
+                        <div class="node-content">
+                            <h4 class="node-title">CHOOSE AMOUNT</h4>
+                            <p class="node-summary">{{ __('common.step_choose_amount') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                    <!-- Node 2 -->
+                    <div class="step-node" data-node="2" data-code="NODE_02" data-title="BONUS PIPELINE" data-desc="{{ __('common.step_bonus_applied') }}">
+                        <div class="node-badge">02</div>
+                        <div class="node-content">
+                            <h4 class="node-title">BONUS APPLIED</h4>
+                            <p class="node-summary">{{ __('common.step_bonus_applied') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                    <!-- Node 3 -->
+                    <div class="step-node" data-node="3" data-code="NODE_03" data-title="PAYMENT ENDPOINT" data-desc="{{ __('common.step_secure_payment') }}">
+                        <div class="node-badge">03</div>
+                        <div class="node-content">
+                            <h4 class="node-title">SECURE GATEWAY</h4>
+                            <p class="node-summary">{{ __('common.step_secure_payment') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                    <!-- Node 4 -->
+                    <div class="step-node" data-node="4" data-code="NODE_04" data-title="CREDITS DISPATCH" data-desc="{{ __('common.step_points_received') }}">
+                        <div class="node-badge">04</div>
+                        <div class="node-content">
+                            <h4 class="node-title">POINTS INJECTED</h4>
+                            <p class="node-summary">{{ __('common.step_points_received') }}</p>
+                        </div>
+                        <div class="node-scanner"></div>
+                    </div>
+
+                </div>
+            </div>
+            
+        </div>
+    </div>
+</section>
    <section class="pricing-section">
         <div class="container">
             <div class="sec-title text-center">
@@ -908,6 +907,46 @@
             const pos = positionNinjaOnCard(activeCard);
             ninja.style.left = pos.left + 'px';
             ninja.style.top = pos.top + 'px';
+        });
+    }
+
+    // ==========================================
+    // CYBERNETIC STEPS HUD CROSSFADE UPDATES
+    // ==========================================
+    const stepNodes = document.querySelectorAll('.step-node');
+    const hudNodeCode = document.getElementById('hud-node-code');
+    const hudTitle = document.getElementById('hud-title');
+    const hudDesc = document.getElementById('hud-desc');
+    
+    const defaultCode = "NODE_00";
+    const defaultTitle = "{{ __('common.fuel_gameplay') }}";
+    const defaultDesc = "{{ __('common.instant_recharge') }}";
+    
+    if (stepNodes.length > 0 && hudTitle) {
+        stepNodes.forEach((node) => {
+            node.addEventListener('mouseenter', () => {
+                const code = node.getAttribute('data-code');
+                const title = node.getAttribute('data-title');
+                const desc = node.getAttribute('data-desc');
+                
+                const monitor = document.querySelector('.console-screen-card');
+                if (monitor) {
+                    monitor.classList.add('glitch-active');
+                    setTimeout(() => {
+                        monitor.classList.remove('glitch-active');
+                    }, 300);
+                }
+                
+                if (hudNodeCode) hudNodeCode.textContent = code;
+                hudTitle.textContent = title;
+                hudDesc.textContent = desc;
+            });
+            
+            node.addEventListener('mouseleave', () => {
+                if (hudNodeCode) hudNodeCode.textContent = defaultCode;
+                hudTitle.textContent = defaultTitle;
+                hudDesc.textContent = defaultDesc;
+            });
         });
     }
 

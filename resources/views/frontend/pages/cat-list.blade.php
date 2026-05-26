@@ -7,8 +7,12 @@
     $products = $products ?? collect(); // Use empty collection if $products is undefined
 @endphp
     <main>
-        <section class="pageheader-section" style="background-image: url(assets/images/pageheader/bg.jpg);">
-		<div class="container">
+        <section class="pageheader-section" style="position:relative;overflow:hidden;background:#000;">
+            <video class="bq-ph-video" autoplay muted loop playsinline preload="auto">
+                <source src="{{ asset('assets/images/125392-733383543_medium.mp4') }}" type="video/mp4">
+            </video>
+            <div class="bq-ph-overlay"></div>
+		<div class="container bq-ph-content">
             <div class="section-wrapper text-center text-uppercase">
                 <h2 class="pageheader-title">{{ Request::route('slug') }}</h2>
                 <nav aria-label="breadcrumb">

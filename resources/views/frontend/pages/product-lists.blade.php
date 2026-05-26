@@ -1,29 +1,17 @@
 @extends('frontend.layouts.master')
-@if(isset($category->title) && $category->title)
-    @section('title', $category->title)
-    @section('description', $category->summary)
-@else
-    @section('title', $products->first()->cat_info->title)
-    @section('description', $products->first()->cat_info->title)
-@endif
+@section('title', session('app_locale') == 'ja' ? ($category->title_jp ?? $category->title) : $category->title)
+@section('description', session('app_locale') == 'ja' ? ($category->summary_jp ?? $category->summary) : $category->summary)
 @section('main-content')
     <main>
        <section class="pageheader-section">
 		<div class="container">
             <div class="section-wrapper text-center text-uppercase">
-                
-                @foreach ($products as $product_detail)
-                                        @endforeach 
-                <h2 class="pageheader-title">
-                   @if(app()->getLocale() == 'ja') {{ $products->first()->cat_info->title_jp ?? 'Shop' }} @else {{ $products->first()->cat_info->title }} @endif
- <!-- {{session('app_locale')=='ja' ? $product_detail->cat_info->title_jp : $product_detail->cat_info->title}}                 -->
-                </h2>
+                @php $cat_title = session('app_locale') == 'ja' ? ($category->title_jp ?? $category->title) : $category->title; @endphp
+                <h2 class="pageheader-title">{{ $cat_title }}</h2>
                 <nav aria-label="breadcrumb">
                     <ol class="breadcrumb justify-content-center mb-0">
                       <li class="breadcrumb-item"><a href="{{ route('home') }}">{{ __('common.home') }}<span class="ficon"> /  </span> </a></li>
-                      <li class="breadcrumb-item active" aria-current="page">{{session('app_locale')=='ja' ? $product_detail->cat_info->title_jp : $product_detail->cat_info->title}}
-                      
-                        </li>
+                      <li class="breadcrumb-item active" aria-current="page">{{ $cat_title }}</li>
                     </ol>
                 </nav>
             </div>
@@ -42,12 +30,11 @@
                         
                         <div class="shopimg-info pt-1 mb-5">
 						  <div class="shop-uimg mx-auto">
-         <img src="{{ env('WEBSITE_URL') . ($products->first()->cat_info->photo ?? 'assets/images/free-fire.jpg') }}" alt="Category Image" class="shadow img-fluid">
+         <img src="{{ env('WEBSITE_URL') . ($category->photo ?? 'assets/images/free-fire.jpg') }}" alt="Category Image" class="shadow img-fluid">
   </div>
-<p class="p-4"> 
- {{session('app_locale')=='ja' ? $product_detail->cat_info->summary_jp : $product_detail->cat_info->summary}}                           
-                            
-                            </p>
+<p class="p-4">
+ {{ session('app_locale') == 'ja' ? ($category->summary_jp ?? $category->summary) : $category->summary }}
+</p>
                             
                             
                           
