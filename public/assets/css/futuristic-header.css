@@ -158,6 +158,7 @@ header.header-section.style2::after {
 
 /* Specific styling for long game submenu */
 .menu li .submenu.game_ulst {
+    width: 450px !important;
     max-height: 400px;
     overflow-y: auto;
 }

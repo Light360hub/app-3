@@ -19,7 +19,7 @@
                                    placeholder="{{ __('common.enter_email') }}" required>
                             <button type="submit" class="bq-nl-btn" aria-label="Subscribe">
                                 <span>TRANSMIT</span>
-                                <i class="icofont-paper-plane"></i>
+                                <span class="bq-plane-wrap"><i class="icofont-paper-plane"></i></span>
                             </button>
                         </div>
                     </form>
@@ -140,6 +140,7 @@
     z-index: 1;
     padding: 52px 0;
     border-bottom: 1px solid rgba(139,92,246,0.14);
+    overflow: visible;
 }
 .bq-nl-inner {
     display: flex;
@@ -151,7 +152,7 @@
     padding: 38px 48px;
     box-shadow: 0 0 50px rgba(139,92,246,0.07), inset 0 1px 0 rgba(255,255,255,0.04);
     position: relative;
-    overflow: hidden;
+    overflow: visible;
 }
 .bq-nl-inner::before {
     content: '';
@@ -159,6 +160,7 @@
     top: 0; left: -100%; right: 0; height: 1px;
     width: 200%;
     background: linear-gradient(90deg, transparent, #00f2fe 50%, transparent);
+    clip-path: inset(0 0 0 0 round 18px);
     animation: nlSweep 4s linear infinite;
 }
 @keyframes nlSweep {
@@ -223,10 +225,204 @@
     font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
     cursor: pointer; white-space: nowrap;
     transition: background 0.3s, box-shadow 0.3s;
+    overflow: visible;
+    position: relative;
 }
 .bq-nl-btn:hover {
     background: linear-gradient(135deg, #00f2fe 0%, #8b5cf6 100%);
     box-shadow: 0 0 22px rgba(0,242,254,0.4);
+}
+.bq-nl-field { overflow: visible !important; }
+
+/* Wrapper carries the flight animation so both ::before and ::after rotate with the plane */
+.bq-plane-wrap {
+    display: inline-block;
+    position: relative;
+    z-index: 10;
+    transform-origin: center;
+    animation: plane-boomerang 5s ease-in-out infinite;
+}
+
+/* Wind trail BEHIND the plane (fades left — away from nose) */
+.bq-plane-wrap::before {
+    content: '';
+    position: absolute;
+    width: 18px; height: 2px;
+    background: linear-gradient(to left, rgba(0,242,254,0.9), rgba(0,242,254,0));
+    border-radius: 2px;
+    top: 15%;
+    right: calc(100% + 3px);
+    transform-origin: right center;
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    box-shadow:
+        0 6px 0 -2px rgba(139,92,246,0.65),
+        0 12px 0 -4px rgba(0,242,254,0.3);
+    animation: wind-waves 5s linear infinite;
+}
+
+/* Wind trail AHEAD of the plane (fades right — parting air in front of nose) */
+.bq-plane-wrap::after {
+    content: '';
+    position: absolute;
+    width: 14px; height: 2px;
+    background: linear-gradient(to right, rgba(0,242,254,0.75), rgba(0,242,254,0));
+    border-radius: 2px;
+    top: 15%;
+    left: calc(100% + 3px);
+    transform-origin: left center;
+    transform: scaleX(0);
+    opacity: 0;
+    pointer-events: none;
+    box-shadow:
+        0 6px 0 -2px rgba(139,92,246,0.45),
+        0 12px 0 -4px rgba(0,242,254,0.2);
+    animation: wind-waves 5s linear infinite;
+}
+
+/* Icon: just sizing — animation lives on the wrapper */
+.bq-nl-btn i {
+    font-size: 18px;
+    display: inline-block;
+}
+
+@keyframes plane-boomerang {
+    /* ── Idle breath — barely moves, feels alive (0-6%) ── */
+    0%   { transform: translate(0px,   0px)  rotate(-15deg) scale(1);    }
+    2%   { transform: translate(.3px, -.3px) rotate(-14deg) scale(1.005);}
+    4%   { transform: translate(-.3px, .3px) rotate(-16deg) scale(.995); }
+    6%   { transform: translate(0px,   0px)  rotate(-15deg) scale(1);    }
+
+    /* ── Windup (6-8%) ── */
+    7%   { transform: translate(-4px,  2px)  rotate(-21deg) scale(.92);  }
+    8%   { transform: translate(-5px,  3px)  rotate(-24deg) scale(.89);  }
+
+    /* ── 45° launch & climb (8-20%) ── */
+    9%   { transform: translate(4px,  -4px)  rotate(-45deg) scale(.97);  }
+    10%  { transform: translate(11px,-11px)  rotate(-45deg) scale(1.05); }
+    11%  { transform: translate(19px,-19px)  rotate(-45deg) scale(1.10); }
+    12%  { transform: translate(27px,-27px)  rotate(-45deg) scale(1.13); }
+    13%  { transform: translate(35px,-35px)  rotate(-45deg) scale(1.15); }
+    14%  { transform: translate(42px,-42px)  rotate(-45deg) scale(1.15); }
+    15%  { transform: translate(48px,-46px)  rotate(-36deg) scale(1.13); }
+    16%  { transform: translate(52px,-47px)  rotate(-25deg) scale(1.11); }
+    17%  { transform: translate(56px,-46px)  rotate(-14deg) scale(1.09); }
+    18%  { transform: translate(59px,-45px)  rotate(-5deg)  scale(1.07); }
+    19%  { transform: translate(61px,-44px)  rotate(0deg)   scale(1.06); }
+
+    /* ── Loop 1: entry → right (19-27%) ── */
+    20%  { transform: translate(64px,-45px)  rotate(-15deg) scale(1.04); }
+    21%  { transform: translate(70px,-50px)  rotate(-40deg) scale(1.02); }
+    22%  { transform: translate(77px,-57px)  rotate(-65deg) scale(1.0);  }
+    23%  { transform: translate(82px,-66px)  rotate(-90deg) scale(.98);  }
+    24%  { transform: translate(83px,-75px)  rotate(-112deg) scale(.96); }
+    25%  { transform: translate(81px,-83px)  rotate(-135deg) scale(.94); }
+    26%  { transform: translate(75px,-89px)  rotate(-157deg) scale(.93); }
+    /* ── Loop 1: top → left (27-34%) ── */
+    27%  { transform: translate(66px,-92px)  rotate(-180deg) scale(.92); }
+    28%  { transform: translate(57px,-89px)  rotate(-202deg) scale(.93); }
+    29%  { transform: translate(50px,-83px)  rotate(-225deg) scale(.94); }
+    30%  { transform: translate(45px,-75px)  rotate(-248deg) scale(.95); }
+    31%  { transform: translate(44px,-66px)  rotate(-270deg) scale(.97); }
+    32%  { transform: translate(46px,-57px)  rotate(-293deg) scale(.98); }
+    33%  { transform: translate(51px,-51px)  rotate(-315deg) scale(.99); }
+    /* ── Loop 1 exit / Loop 2 entry (34-36%) ── */
+    34%  { transform: translate(57px,-46px)  rotate(-338deg) scale(1.0); }
+    35%  { transform: translate(60px,-44px)  rotate(-352deg) scale(1.01);}
+    36%  { transform: translate(62px,-44px)  rotate(-360deg) scale(1.02);}
+
+    /* ── Loop 2: entry → right (36-44%) ── */
+    37%  { transform: translate(66px,-46px)  rotate(-378deg) scale(1.0); }
+    38%  { transform: translate(72px,-52px)  rotate(-403deg) scale(.98); }
+    39%  { transform: translate(78px,-60px)  rotate(-428deg) scale(.97); }
+    40%  { transform: translate(82px,-68px)  rotate(-450deg) scale(.96); }
+    41%  { transform: translate(83px,-77px)  rotate(-472deg) scale(.94); }
+    42%  { transform: translate(80px,-85px)  rotate(-495deg) scale(.93); }
+    43%  { transform: translate(74px,-91px)  rotate(-517deg) scale(.92); }
+    /* ── Loop 2: top → left (44-51%) ── */
+    44%  { transform: translate(65px,-93px)  rotate(-540deg) scale(.91); }
+    45%  { transform: translate(56px,-91px)  rotate(-562deg) scale(.91); }
+    46%  { transform: translate(49px,-85px)  rotate(-585deg) scale(.92); }
+    47%  { transform: translate(44px,-77px)  rotate(-607deg) scale(.93); }
+    48%  { transform: translate(43px,-68px)  rotate(-630deg) scale(.95); }
+    49%  { transform: translate(45px,-59px)  rotate(-653deg) scale(.97); }
+    50%  { transform: translate(50px,-52px)  rotate(-675deg) scale(.98); }
+    /* ── Loop 2 exit (51-54%) ── */
+    51%  { transform: translate(56px,-47px)  rotate(-698deg) scale(.99); }
+    52%  { transform: translate(59px,-45px)  rotate(-712deg) scale(1.0); }
+    53%  { transform: translate(61px,-44px)  rotate(-720deg) scale(1.01);}
+    54%  { transform: translate(61px,-44px)  rotate(-720deg) scale(1.01);}
+
+    /* ── Return arc — wide graceful curve, decelerating into home (54-78%) ── */
+    /* Nose smoothly shifts -15deg over this whole phase to reach -735 */
+    55%  { transform: translate(58px,-42px)  rotate(-721deg) scale(1.02);}
+    57%  { transform: translate(52px,-37px)  rotate(-722deg) scale(1.03);}
+    59%  { transform: translate(44px,-30px)  rotate(-723deg) scale(1.04);}
+    61%  { transform: translate(35px,-23px)  rotate(-724deg) scale(1.04);}
+    63%  { transform: translate(26px,-16px)  rotate(-725deg) scale(1.04);}
+    65%  { transform: translate(18px,-10px)  rotate(-726deg) scale(1.03);}
+    67%  { transform: translate(12px, -6px)  rotate(-727deg) scale(1.03);}
+    69%  { transform: translate(7px,  -3px)  rotate(-729deg) scale(1.02);}
+    71%  { transform: translate(4px,  -1px)  rotate(-731deg) scale(1.01);}
+    73%  { transform: translate(2px,   0px)  rotate(-733deg) scale(1.01);}
+    75%  { transform: translate(.5px,  0px)  rotate(-734deg) scale(1.0); }
+    76%  { transform: translate(0px,   0px)  rotate(-735deg) scale(1.0); }
+    /* tiny final settle — no bounce, just soft stop */
+    77%  { transform: translate(.2px,  .1px) rotate(-735deg) scale(1.0); }
+    78%  { transform: translate(0px,   0px)  rotate(-735deg) scale(1.0); }
+
+    /* ── Rest hold with subtle breathing (78-100%) ── */
+    80%  { transform: translate(0px,   0px)  rotate(-735deg) scale(1);   }
+    83%  { transform: translate(.3px, -.3px) rotate(-734deg) scale(1.005);}
+    86%  { transform: translate(0px,   0px)  rotate(-735deg) scale(1);   }
+    89%  { transform: translate(-.3px, .3px) rotate(-736deg) scale(.995);}
+    92%  { transform: translate(0px,   0px)  rotate(-735deg) scale(1);   }
+    95%  { transform: translate(.3px,  0px)  rotate(-735deg) scale(1);   }
+    98%  { transform: translate(0px,   0px)  rotate(-735deg) scale(1);   }
+    100% { transform: translate(0px,   0px)  rotate(-735deg) scale(1);   }
+}
+
+@keyframes wind-waves {
+    /* Invisible at rest */
+    0%, 6%  { opacity: 0;   transform: scaleX(0);   }
+    /* Fade in on launch */
+    8%      { opacity: .2;  transform: scaleX(.2);  }
+    9%      { opacity: .55; transform: scaleX(.55); }
+    10%     { opacity: .8;  transform: scaleX(.8);  }
+    11%     { opacity: 1;   transform: scaleX(1);   }
+    /* Oscillate during loops */
+    13%     { opacity: .9;  transform: scaleX(.9);  }
+    15%     { opacity: 1;   transform: scaleX(1.1); }
+    17%     { opacity: .88; transform: scaleX(.88); }
+    19%     { opacity: 1;   transform: scaleX(1.07);}
+    21%     { opacity: .86; transform: scaleX(.86); }
+    23%     { opacity: 1;   transform: scaleX(1.1); }
+    25%     { opacity: .9;  transform: scaleX(.9);  }
+    27%     { opacity: 1;   transform: scaleX(1.07);}
+    29%     { opacity: .87; transform: scaleX(.87); }
+    31%     { opacity: 1;   transform: scaleX(1.08);}
+    33%     { opacity: .9;  transform: scaleX(.9);  }
+    35%     { opacity: 1;   transform: scaleX(1.07);}
+    37%     { opacity: .88; transform: scaleX(.88); }
+    39%     { opacity: 1;   transform: scaleX(1.1); }
+    41%     { opacity: .86; transform: scaleX(.86); }
+    43%     { opacity: 1;   transform: scaleX(1.07);}
+    45%     { opacity: .9;  transform: scaleX(.9);  }
+    47%     { opacity: 1;   transform: scaleX(1.08);}
+    49%     { opacity: .87; transform: scaleX(.87); }
+    51%     { opacity: 1;   transform: scaleX(1.07);}
+    53%     { opacity: .9;  transform: scaleX(.9);  }
+    /* Fade out during return — matches 54-78% return arc */
+    55%     { opacity: .82; transform: scaleX(.82); }
+    58%     { opacity: .65; transform: scaleX(.65); }
+    61%     { opacity: .46; transform: scaleX(.46); }
+    64%     { opacity: .30; transform: scaleX(.30); }
+    67%     { opacity: .16; transform: scaleX(.16); }
+    70%     { opacity: .06; transform: scaleX(.06); }
+    73%     { opacity: 0;   transform: scaleX(0);   }
+    /* Invisible through rest */
+    74%, 100%{ opacity: 0;  transform: scaleX(0);   }
 }
 
 /* ── Footer Body ── */
